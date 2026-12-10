@@ -221,9 +221,18 @@ export default async function Home() {
             Your Vibe Activates Your Tribe.
           </p>
 
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-300">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-300 mb-8">
             Padel, Tennis &amp; Pickleball Coaching &middot; Sydney, NSW
           </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/services" className="btn-gold">
+              Train With AJ
+            </Link>
+            <Link href="/investor-pathway" className="btn-outline">
+              Build a Padel Venue
+            </Link>
+          </div>
         </div>
       </section>
 

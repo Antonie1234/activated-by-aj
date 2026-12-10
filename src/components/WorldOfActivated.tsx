@@ -329,7 +329,7 @@ export default function WorldOfActivated() {
                       {/* Photo tile */}
                       <Image
                         src={src}
-                        alt={`${tab} — photo ${i + 1}`}
+                        alt={tab === 'Reflect Motion' ? `Reflect Motion AI movement analysis — photo ${i + 1}` : `Activated by AJ ${tab.toLowerCase()} coaching in Sydney — photo ${i + 1}`}
                         fill
                         sizes={isMobile ? '100vw' : `${Math.round(((slot?.colSpan ?? 4) / 12) * 1152)}px`}
                         style={{ objectFit: 'cover', transition: 'transform 150ms ease' }}
@@ -451,7 +451,7 @@ export default function WorldOfActivated() {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={activeSrc}
-                alt={`${tab} ${lightbox + 1}`}
+                alt={`Activated by AJ ${tab.toLowerCase()} — photo ${lightbox + 1}`}
                 style={{
                   maxWidth: '90vw', maxHeight: '80vh',
                   objectFit: 'contain', borderRadius: '4px', display: 'block',

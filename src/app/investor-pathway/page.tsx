@@ -60,8 +60,8 @@ export default function InvestorPathway() {
           </h1>
 
           <p className="text-gray-300 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed mb-10">
-            Padel is the fastest growing racquet sport in the world. Fewer than 50 courts exist for 50,000+ active players.
-            Interested in investing in Padel? Let us show you how to embark on developing a Padel venue — an emerging sport ready to boom and delivering amazing return on investment.
+            Padel is one of the fastest-growing racquet sports in the world, and court supply in Australia is still catching up with demand.
+            Interested in investing in padel? We&apos;ll show you how a venue comes together, from site and concept to investors, build and launch.
           </p>
           <Link href="/contact" className="btn-primary">
             CONTACT US FOR MORE INFORMATION

@@ -10,7 +10,8 @@ const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
   { href: '/investor-pathway', label: 'Investor Pathway' },
-  { href: '/web-design', label: 'Digital Services' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/testimonials', label: 'Reviews' },
   { href: '/contact', label: "Let's Activate" },
 ];
 

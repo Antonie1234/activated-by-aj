@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Where are sessions held?',
-    a: "Sessions are held at a location that suits you — local courts, parks, and outdoor spaces. Just let me know your area when booking and we'll find something convenient.",
+    a: "Sessions run across Sydney, NSW, at a location that suits you — local courts, parks, beaches and outdoor spaces. Just let me know your area when booking and we'll find something convenient.",
   },
   {
     q: 'How do I book a session?',
@@ -51,6 +51,20 @@ export default function FAQ() {
   return (
     <>
       <ScrollAnimations />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          }),
+        }}
+      />
 
       {/* ── HERO ── */}
       <section
@@ -96,6 +110,8 @@ export default function FAQ() {
                 <button
                   className="w-full flex items-center justify-between px-6 py-5 text-left gap-4"
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                  aria-expanded={openIndex === i}
+                  aria-controls={`faq-answer-${i}`}
                 >
                   <span className="font-bold text-white text-sm leading-snug">{faq.q}</span>
                   <span
@@ -109,12 +125,16 @@ export default function FAQ() {
                     +
                   </span>
                 </button>
-                {openIndex === i && (
-                  <div className="px-6 pb-6">
-                    <div className="h-px mb-4" style={{ background: 'var(--border)' }} />
-                    <p className="text-gray-400 text-sm leading-relaxed">{faq.a}</p>
-                  </div>
-                )}
+                {/* Always in the page so Google can read every answer; collapsed with CSS. */}
+                <div
+                  id={`faq-answer-${i}`}
+                  role="region"
+                  hidden={openIndex !== i}
+                  className="px-6 pb-6"
+                >
+                  <div className="h-px mb-4" style={{ background: 'var(--border)' }} />
+                  <p className="text-gray-400 text-sm leading-relaxed">{faq.a}</p>
+                </div>
               </div>
             ))}
           </div>

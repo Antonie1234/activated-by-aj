@@ -17,7 +17,7 @@ interface Testimonial {
   photo?:   string;
 }
 
-const filters = ['All', 'Tennis', 'Pickleball', 'Padel', 'Beach Tennis', 'Fitness'];
+const ALL_FILTERS = ['Tennis', 'Padel', 'Pickleball', 'Beach Tennis', 'Fitness'];
 
 function StarRating({ count }: { count: number }) {
   return (
@@ -33,6 +33,8 @@ export default function TestimonialsClient({ initialTestimonials }: { initialTes
   const [activeFilter, setActiveFilter] = useState('All');
   // Rendered on the server so visitors and Google see the reviews immediately.
   const testimonials = initialTestimonials;
+  // Only show filter buttons for sports that have at least one review.
+  const filters = ['All', ...ALL_FILTERS.filter((f) => testimonials.some((t) => t.filter === f))];
   const [gridVisible,  setGridVisible]  = useState(true);
 
   // 200 ms crossfade between filter states
