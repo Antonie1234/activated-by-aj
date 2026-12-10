@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const stats = [
   { prefix: '',     value: 10,  suffix: '+', label: 'Years Coaching' },
-  { prefix: '',     value: 4,   suffix: '',  label: 'Sports Qualified' },
+  { prefix: '',     value: 5,   suffix: '',  label: 'Sports Qualified' },
   { prefix: 'ITF ', value: 800, suffix: '',  label: 'Former World Ranking' },
   { prefix: '',     value: 4,   suffix: '',  label: 'Countries Coached' },
 ];
