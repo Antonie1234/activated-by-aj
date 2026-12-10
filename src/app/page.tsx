@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import HeroParallax from '@/components/HeroParallax';
 import GoldDivider from '@/components/GoldDivider';
@@ -7,6 +8,10 @@ import ReflectMotionLogo from '@/components/ReflectMotionLogo';
 import StatsCounter from '@/components/StatsCounter';
 import WorldOfActivated from '@/components/WorldOfActivated';
 import { readTestimonials } from '@/lib/testimonials';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 // Without this, Next prerenders the page at build time and bakes in
 // whatever testimonials existed then — newly approved reviews wouldn't
@@ -212,8 +217,12 @@ export default async function Home() {
             <span className="text-white block">INTO PURPOSE</span>
           </h1>
 
-          <p className="hero-tagline max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="hero-tagline max-w-2xl mx-auto mb-5 leading-relaxed">
             Your Vibe Activates Your Tribe.
+          </p>
+
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-300">
+            Padel, Tennis &amp; Pickleball Coaching &middot; Sydney, NSW
           </p>
         </div>
       </section>

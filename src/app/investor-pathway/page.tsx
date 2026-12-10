@@ -1,11 +1,18 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
 
-export const metadata = {
-  title: 'Investor Pathway | Activated',
+export const metadata: Metadata = {
+  title: 'Invest in a Padel Venue – Activated by AJ',
   description:
-    'Activated originates padel facility concepts, connects the right investors, and activates world-class facilities.',
+    'We find the site, build the concept, connect investors and brand the venue. Confidential enquiries welcome.',
+  alternates: { canonical: '/investor-pathway' },
+  openGraph: {
+    title: 'Invest in a Padel Venue – Activated by AJ',
+    description: 'We find the site, build the concept, connect investors and brand the venue. Confidential enquiries welcome.',
+    url: '/investor-pathway',
+  },
 };
 
 

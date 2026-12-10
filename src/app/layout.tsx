@@ -2,27 +2,31 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import ConditionalSiteChrome from "@/components/ConditionalSiteChrome";
+import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://activatedbyaj.co.za";
+const DEFAULT_TITLE = "Activated by AJ – Padel & Tennis Coach, Sydney";
+const DEFAULT_DESCRIPTION =
+  "Padel, tennis and pickleball coaching in Sydney with former ITF player AJ, plus padel venue development for investors.";
+
 export const metadata: Metadata = {
-  title: "Activated | Sport. Energy. Movement.",
-  description:
-    "Activated is a premium racquet sports coaching, padel venue development, and AI performance brand powered by Reflect Motion technology.",
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
   keywords: [
-    "tennis coach",
+    "padel coach Sydney",
+    "tennis coach Sydney",
+    "pickleball coach Sydney",
+    "beach tennis Sydney",
     "padel coaching",
-    "pickleball coach",
-    "beach tennis",
-    "fitness coach",
-    "racquet sport",
     "padel venue development",
-    "AI performance",
-    "Reflect Motion",
-    "Activated",
+    "padel investment Australia",
+    "Activated by AJ",
   ],
   icons: {
     icon: [
@@ -33,21 +37,46 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: "Activated | Sport. Energy. Movement.",
-    description: "Activated is a premium racquet sports coaching, padel venue development, and AI performance brand powered by Reflect Motion technology.",
-    url: "https://activatedbyaj.co.za",
-    siteName: "Activated",
-    locale: "en_US",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Activated by AJ",
+    locale: "en_AU",
     type: "website",
     images: [
       {
-        url: "https://activatedbyaj.co.za/hero-poster.jpg",
+        url: "/hero-poster.jpg",
         width: 1280,
         height: 720,
-        alt: "Activated — Sport. Energy. Movement.",
+        alt: "Activated by AJ – padel and tennis coaching in Sydney",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/hero-poster.jpg"],
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Activated by AJ",
+  "description": DEFAULT_DESCRIPTION,
+  "url": SITE_URL,
+  "logo": `${SITE_URL}/logo.png`,
+  "image": `${SITE_URL}/hero-poster.jpg`,
+  "email": "activatedbookingsbyaj@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sydney",
+    "addressRegion": "NSW",
+    "addressCountry": "AU",
+  },
+  "areaServed": { "@type": "City", "name": "Sydney" },
+  "sameAs": ["https://www.instagram.com/activatedbyaj_"],
 };
 
 export default function RootLayout({
@@ -56,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <head>
         <link rel="preload" href="/hero-poster.jpg" as="image" fetchPriority="high" />
       </head>
@@ -64,16 +93,11 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "Activated",
-              "url": "https://activatedbyaj.co.za",
-              "logo": "https://activatedbyaj.co.za/logo.png",
-            }),
+            __html: JSON.stringify(structuredData),
           }}
         />
         <ConditionalSiteChrome>{children}</ConditionalSiteChrome>
+        <Analytics />
       </body>
     </html>
   );

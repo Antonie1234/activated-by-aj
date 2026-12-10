@@ -1,12 +1,19 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import GoldDivider from '@/components/GoldDivider';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
 
-export const metadata = {
-  title: 'Web Design Services | Activated',
+export const metadata: Metadata = {
+  title: 'Web Design Services – Activated by AJ',
   description:
     'Premium custom websites built for small businesses, personal brands and startups. Starter, Professional and Premium packages available.',
+  alternates: { canonical: '/web-design' },
+  openGraph: {
+    title: 'Web Design Services – Activated by AJ',
+    description: 'Premium custom websites built for small businesses, personal brands and startups. Starter, Professional and Premium packages available.',
+    url: '/web-design',
+  },
 };
 
 const packages = [

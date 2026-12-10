@@ -1,9 +1,22 @@
+import type { Metadata } from 'next';
 // Force redeploy - June 2026
 import React from 'react';
 import Link from 'next/link';
 import GoldDivider from '@/components/GoldDivider';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
+
+export const metadata: Metadata = {
+  title: 'Padel, Tennis & Pickleball Coaching Sydney',
+  description:
+    'Private and group coaching in padel, tennis, pickleball, beach tennis and fitness. All levels, from beginner to competitive.',
+  alternates: { canonical: '/services' },
+  openGraph: {
+    title: 'Padel, Tennis & Pickleball Coaching Sydney',
+    description: 'Private and group coaching in padel, tennis, pickleball, beach tennis and fitness. All levels, from beginner to competitive.',
+    url: '/services',
+  },
+};
 
 /* ── Gold SVG Icons ── */
 const TennisIcon = () => (

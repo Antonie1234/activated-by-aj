@@ -1,7 +1,20 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import GoldDivider from '@/components/GoldDivider';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
+
+export const metadata: Metadata = {
+  title: 'About AJ – Former ITF Player & Coach',
+  description:
+    'Former ITF top-800 player and Junior Davis Cup representative, coaching in South Africa, Thailand, the US and now Sydney.',
+  alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About AJ – Former ITF Player & Coach',
+    description: 'Former ITF top-800 player and Junior Davis Cup representative, coaching in South Africa, Thailand, the US and now Sydney.',
+    url: '/about',
+  },
+};
 
 const values = [
   { label: 'Energy',   description: 'Every session is charged with intent and drive.' },

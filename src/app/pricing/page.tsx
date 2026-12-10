@@ -1,7 +1,20 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import GoldDivider from '@/components/GoldDivider';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
+
+export const metadata: Metadata = {
+  title: 'Coaching Prices – Activated by AJ, Sydney',
+  description:
+    'Private and group lesson rates for padel, tennis, pickleball and beach tennis in Sydney. No lock-in contracts.',
+  alternates: { canonical: '/pricing' },
+  openGraph: {
+    title: 'Coaching Prices – Activated by AJ, Sydney',
+    description: 'Private and group lesson rates for padel, tennis, pickleball and beach tennis in Sydney. No lock-in contracts.',
+    url: '/pricing',
+  },
+};
 
 const lessonRates = [
   { duration: '30 mins', players: '1 player' },

@@ -9,11 +9,18 @@ const stats = [
   { prefix: '',     value: 4,   suffix: '',  label: 'Countries Coached' },
 ];
 
-function useCountUp(target: number, duration = 1400, active = false) {
-  const [count, setCount] = useState(0);
+// 'static'  = real numbers (server render, no-JS visitors, Google, link previews,
+//             or the section was already on screen when the page loaded)
+// 'waiting' = section is below the fold: hold at 0 until it scrolls into view
+// 'run'     = count up from 0 to the real number
+type Phase = 'static' | 'waiting' | 'run';
+
+function useCountUp(target: number, duration = 1400, phase: Phase = 'static') {
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
-    if (!active) return;
+    if (phase === 'waiting') { setCount(0); return; }
+    if (phase !== 'run') return;
     let rafId: number;
     let startTime: number | null = null;
     const step = (timestamp: number) => {
@@ -27,15 +34,15 @@ function useCountUp(target: number, duration = 1400, active = false) {
     };
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [active, target, duration]);
+  }, [phase, target, duration]);
 
   return count;
 }
 
-function StatItem({ prefix, value, suffix, label, active }: {
-  prefix: string; value: number; suffix: string; label: string; active: boolean;
+function StatItem({ prefix, value, suffix, label, phase }: {
+  prefix: string; value: number; suffix: string; label: string; phase: Phase;
 }) {
-  const count = useCountUp(value, 1400, active);
+  const count = useCountUp(value, 1400, phase);
   return (
     <div className="flex flex-col items-center text-center px-4">
       <span
@@ -56,15 +63,19 @@ function StatItem({ prefix, value, suffix, label, active }: {
 
 export default function StatsCounter() {
   const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(false);
+  const [phase, setPhase] = useState<Phase>('static');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Already visible on load: keep the real numbers, no animation.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    setPhase('waiting');
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setActive(true);
+          setPhase('run');
           observer.disconnect();
         }
       },
@@ -83,7 +94,7 @@ export default function StatsCounter() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6" data-animate="fade-up">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-4">
           {stats.map((s) => (
-            <StatItem key={s.label} {...s} active={active} />
+            <StatItem key={s.label} {...s} phase={phase} />
           ))}
         </div>
       </div>
