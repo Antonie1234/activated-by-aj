@@ -69,7 +69,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/contact" className="btn-primary ml-4 text-xs">
+          <Link href="/contact" className="btn-gold ml-4 text-xs">
             Let&apos;s Activate
           </Link>
         </nav>

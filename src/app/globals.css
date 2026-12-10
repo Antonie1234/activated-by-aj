@@ -9,9 +9,13 @@
   --brand-gold: #4A7FA5;          /* marble blue — CTAs, stars, labels, numbers */
   --brand-gold-light: #6A9EC0;    /* lighter blue for gradients */
   --brand-platinum: #E8F4FD;      /* cool platinum — dividers, borders, structure */
+  /* Gold — the second brand colour: main calls to action and headline highlights */
+  --accent-gold: #C9A84C;
+  --accent-gold-light: #E3C77A;
   --brand-platinum-light: #F5FBFE;
   /* Semantic aliases */
-  --color-gold: #4A7FA5;
+  --color-gold: #C9A84C;
+  --color-steel-blue: #4A7FA5;
   --color-platinum: #E8F4FD;
   --color-navy: #0D1B2A;
   --color-black: #000000;
@@ -59,9 +63,9 @@ p.text-xs {
 .bg-surface { background-color: var(--surface); }
 .bg-surface-2 { background-color: var(--surface-2); }
 
-/* Gold gradient text */
+/* Gold gradient text — headline highlight words */
 .gold-text {
-  background: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-gold-light) 100%);
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -112,8 +116,8 @@ p.text-xs {
 }
 
 .btn-gold {
-  background: #4A7FA5;
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #C9A84C 0%, #DDBF6A 100%);
+  color: #0a0a0a;
   font-weight: 700;
   padding: 0.875rem 2rem;
   border-radius: 8px;
@@ -129,7 +133,7 @@ p.text-xs {
 
 .btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(74, 127, 165, 0.45);
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.45);
   filter: brightness(1.06);
 }
 
