@@ -94,68 +94,78 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="band sec flip" id="pickleball">
+      <section className="band sec bgm" id="pickleball">
+        <div className="bgmedia" aria-hidden="true">
+          {/* Pickleball video slot: swap for AJ's clip, e.g.
+              <video autoPlay muted loop playsInline poster="/redesign/pickleball.jpg"><source src="/redesign/pickleball.mp4" type="video/mp4" /></video> */}
+          <img src="/redesign/pickleball.jpg" alt="" />
+        </div>
         <div className="wrap">
           <div className="head rv">
             <h2>Pickleball</h2>
             <span className="cap">Start · Improve · <b>Fight for the top court</b></span>
           </div>
-          <div className="grid">
-            <Frame><figure className="ph2"><img src="/redesign/pickleball.jpg" alt="Pickleball paddle and ball on a blue court" loading="lazy" /></figure></Frame>
-            <div className="copy rv">
-              <p className="lead">Everyone should fight for the top court.</p>
-              <p>I run pickleball every week. Beginners, social players, and the competitive crew chasing a better DUPR rating. Online, I help you get started right and keep improving.</p>
-              <ul className="pts">
-                <li><span>Brand new? Set up your free DUPR account and learn the basics before your first game.</span></li>
-                <li><span>Matchplay formats that keep it fun for mixed levels, like King of the Court.</span></li>
-                <li><span>Etiquette, scoring, and the dink game. The stuff nobody explains on day one.</span></li>
-              </ul>
-            </div>
+          <div className="glass rv">
+            <p className="lead">Everyone should fight for the top court.</p>
+            <p>I run pickleball every week. Beginners, social players, and the competitive crew chasing a better DUPR rating. Online, I help you get started right and keep improving.</p>
+            <ul className="pts">
+              <li><span>Brand new? Set up your free DUPR account and learn the basics before your first game.</span></li>
+              <li><span>Matchplay formats that keep it fun for mixed levels, like King of the Court.</span></li>
+              <li><span>Etiquette, scoring, and the dink game. The stuff nobody explains on day one.</span></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="band sec" id="tennis">
+      <section className="band sec tennis" id="tennis">
         <div className="wrap">
-          <div className="head rv">
-            <h2>Tennis coaching</h2>
-            <span className="cap">Former ITF player · Video review · <b>Online</b></span>
+          <div className="tban rv">
+            <img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" />
+            <div className="tban-in">
+              <span className="cap">Former ITF player · Video review · <b>Online</b></span>
+              <h2>Tennis<br />coaching</h2>
+            </div>
           </div>
-          <div className="grid">
-            <Frame><figure className="ph2"><img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" /></figure></Frame>
+          <div className="tgrid">
             <div className="copy rv">
               <p className="lead">Send me your tennis video. I&apos;ll tell you exactly what to fix, and how.</p>
               <p>No fluff. I watch your game, pick the one or two things that&apos;ll make the biggest difference, and give you drills to fix them. Technique only, all online.</p>
-              <div className="steps">
-                <div><span className="cap"><b>Step one</b></span><strong>Film it</strong><span className="s">A few minutes of you playing, on your phone.</span></div>
-                <div><span className="cap"><b>Step two</b></span><strong>I review it</strong><span className="s">Clear notes on what to fix first.</span></div>
-                <div><span className="cap"><b>Step three</b></span><strong>Go train</strong><span className="s">A simple plan you can take to court.</span></div>
-              </div>
             </div>
+            <ol className="tsteps rv">
+              <li><strong>Film it</strong><span>A few minutes of you playing, on your phone.</span></li>
+              <li><strong>I review it</strong><span>Clear notes on what to fix first.</span></li>
+              <li><strong>Go train</strong><span>A simple plan you can take to court.</span></li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section className="band sec flip" id="web">
+      <section className="band sec flip web" id="web">
         <div className="wrap">
           <div className="head rv">
             <h2>Web design</h2>
             <span className="cap">Small business · Clubs · Coaches · <b>Live fast</b></span>
           </div>
           <div className="grid">
-            <Frame>
-              <svg viewBox="0 0 400 260" role="img" aria-label="Browser window showing a simple business website">
-                <rect x="20" y="20" width="360" height="220" rx="10" fill="#12233a" stroke="#2c405a" strokeWidth="2" />
-                <rect x="20" y="20" width="360" height="30" rx="10" fill="#183049" />
-                <circle cx="40" cy="35" r="5" fill="#2c405a" /><circle cx="56" cy="35" r="5" fill="#2c405a" /><circle cx="72" cy="35" r="5" fill="#C8A951" />
-                <rect x="96" y="28" width="200" height="14" rx="7" fill="#0a1422" />
-                <rect x="40" y="70" width="190" height="26" fill="#F2F7FB" /><rect x="40" y="104" width="140" height="26" fill="#F2F7FB" />
-                <rect x="40" y="146" width="170" height="8" rx="4" fill="#2c405a" /><rect x="40" y="162" width="150" height="8" rx="4" fill="#2c405a" />
-                <rect x="40" y="188" width="96" height="30" rx="15" fill="#C8A951" />
-                <rect x="252" y="70" width="108" height="148" fill="#0D1B2A" />
-                <circle cx="306" cy="130" r="22" fill="none" stroke="#C8A951" strokeWidth="3" />
-              </svg>
-            </Frame>
+            <div className="mock rv" role="img" aria-label="Laptop and phone showing an Activated-style website">
+              <img className="wm" src="/redesign/mark-lg.png" alt="" />
+              <div className="laptop">
+                <div className="scr">
+                  <div className="m-nav"><i /><span /><span /><span /><b /></div>
+                  <div className="m-hero"><div className="m-h">Your<br />business<br />online</div><div className="m-btn" /></div>
+                  <div className="m-cards"><div /><div /><div /></div>
+                </div>
+                <div className="base" />
+              </div>
+              <div className="phone">
+                <div className="scr">
+                  <div className="m-nav sm"><i /><b /></div>
+                  <div className="m-h sm">Book<br />today</div>
+                  <div className="m-btn" />
+                  <div className="m-line" /><div className="m-line s" />
+                </div>
+              </div>
+            </div>
             <div className="copy rv">
               <p className="lead">A simple site that gets you found and gets you enquiries.</p>
               <p>I build fast, clean websites for South African small businesses. Trades, coaches, clinics, sports clubs. You tell me what you do, I&apos;ll get it live and looking sharp.</p>
@@ -210,6 +220,7 @@ export default async function Home() {
       )}
 
       <section className="band close" id="talk">
+        <img className="wm wm-close" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
         <div className="wrap">
           <span className="cap rv">Tennis · Padel · Pickleball · Web design</span>
           <h2 className="rv">Let&apos;s do it<span>now.</span></h2>
