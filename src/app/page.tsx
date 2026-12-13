@@ -225,12 +225,9 @@ export default async function Home() {
             Padel, Tennis &amp; Pickleball Coaching &middot; Johannesburg, South Africa
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex justify-center">
             <Link href="/services" className="btn-gold">
               Train With AJ
-            </Link>
-            <Link href="/investor-pathway" className="btn-outline">
-              Build a Padel Venue
             </Link>
           </div>
         </div>
