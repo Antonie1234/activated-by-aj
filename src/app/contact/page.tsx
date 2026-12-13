@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { COUNTRIES, DEFAULT_COUNTRY, guessCountry } from '@/lib/countryCodes';
+import { useState } from 'react';
+import { COUNTRIES, COUNTRIES_A_TO_Z, DEFAULT_COUNTRY, QUICK_PICKS } from '@/lib/countryCodes';
+
+const DEFAULT_ENTRY = COUNTRIES.find((c) => c.iso === DEFAULT_COUNTRY);
 import GoldDivider from '@/components/GoldDivider';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
@@ -67,10 +69,7 @@ export default function Contact() {
   const [country, setCountry] = useState(DEFAULT_COUNTRY);
   const selectedCountry = COUNTRIES.find((c) => c.iso === country);
 
-  // Pre-select the visitor's country from their browser language.
-  useEffect(() => {
-    setCountry(guessCountry());
-  }, []);
+  // South Africa (+27) stays selected by default. The visitor picks another country themselves.
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -254,11 +253,25 @@ export default function Contact() {
                           className="absolute inset-0 opacity-0 cursor-pointer"
                           style={{ width: '100%', height: '100%' }}
                         >
-                          {COUNTRIES.map((c) => (
-                            <option key={c.iso} value={c.iso}>
-                              {c.flag} {c.name} ({c.dial})
+                          {DEFAULT_ENTRY && (
+                            <option key={`top-${DEFAULT_ENTRY.iso}`} value={DEFAULT_ENTRY.iso}>
+                              {DEFAULT_ENTRY.flag} {DEFAULT_ENTRY.name} ({DEFAULT_ENTRY.dial})
                             </option>
-                          ))}
+                          )}
+                          <optgroup label="Quick picks">
+                            {QUICK_PICKS.map((c) => (
+                              <option key={`quick-${c.iso}`} value={c.iso}>
+                                {c.flag} {c.name} ({c.dial})
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="All countries, A to Z">
+                            {COUNTRIES_A_TO_Z.map((c) => (
+                              <option key={c.iso} value={c.iso}>
+                                {c.flag} {c.name} ({c.dial})
+                              </option>
+                            ))}
+                          </optgroup>
                         </select>
                       </div>
                       <input

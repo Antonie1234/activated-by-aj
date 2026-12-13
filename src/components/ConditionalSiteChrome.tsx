@@ -18,19 +18,22 @@ export default function ConditionalSiteChrome({
 }) {
   const pathname = usePathname() ?? '';
   const isAdmin  = pathname.startsWith('/admin');
+  // The homepage brings its own pill nav and footer.
+  const isHome   = pathname === '/';
+  const showChrome = !isAdmin && !isHome;
 
   return (
     <>
-      {!isAdmin && <Navbar />}
+      {showChrome && <Navbar />}
       {/* key on pathname re-mounts the wrapper on navigation, replaying the fade */}
       <main key={pathname} className="page-fade-in">{children}</main>
-      {!isAdmin && (
+      {showChrome && (
         <>
           <GoldDivider />
           <Footer />
-          <WhatsAppButton />
         </>
       )}
+      {!isAdmin && <WhatsAppButton />}
     </>
   );
 }

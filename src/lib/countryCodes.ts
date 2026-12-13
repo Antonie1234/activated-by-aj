@@ -63,12 +63,10 @@ export const COUNTRIES: Country[] = RAW.map(([iso, name, dial]) => ({ iso, name,
 
 export const DEFAULT_COUNTRY = 'ZA';
 
-/** Guess the visitor's country from their browser language (e.g. en-GB → GB). */
-export function guessCountry(): string {
-  if (typeof navigator === 'undefined') return DEFAULT_COUNTRY;
-  for (const lang of navigator.languages ?? [navigator.language]) {
-    const region = lang.split('-')[1]?.toUpperCase();
-    if (region && COUNTRIES.some((c) => c.iso === region)) return region;
-  }
-  return DEFAULT_COUNTRY;
-}
+/** Shown right under the default so they are easy to find: Australia, United States, United Kingdom. */
+export const QUICK_PICKS: Country[] = ['AU', 'US', 'GB']
+  .map((iso) => COUNTRIES.find((c) => c.iso === iso))
+  .filter((c): c is Country => Boolean(c));
+
+/** Every country, A to Z by name, for the full list under the quick picks. */
+export const COUNTRIES_A_TO_Z: Country[] = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
