@@ -9,7 +9,6 @@ const LINKS = [
   { section: 'coaching', label: 'Coaching' },
   { section: 'web', label: 'Web design', page: '/web-design' },
   { section: 'reviews', label: 'Reviews', page: '/testimonials' },
-  { section: 'partners', label: 'Partners' },
 ];
 
 /** Floating pill nav used on every public page. On the homepage links jump to sections. */

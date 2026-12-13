@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
+// Reflect Motion stays off all public pages until AJ's partner confirms (AJ, 14 Dec 2026).
+// Flip to true only when AJ says so.
+const SHOW_REFLECT_MOTION = false;
+
 // Newly approved reviews show without a redeploy.
 export const dynamic = 'force-dynamic';
 
@@ -187,6 +191,7 @@ export default async function Home() {
         </section>
       )}
 
+      {SHOW_REFLECT_MOTION && (
       <section className="band partner" id="partners">
         <div className="wrap">
           <div className="head rv"><span className="cap">Trusted network · <b>Activated partner</b></span></div>
@@ -202,6 +207,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="band close" id="talk">
         <div className="wrap">
