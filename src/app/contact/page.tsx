@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { COUNTRIES, DEFAULT_COUNTRY, guessCountry } from '@/lib/countryCodes';
 import GoldDivider from '@/components/GoldDivider';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
@@ -63,6 +64,13 @@ export default function Contact() {
   const [emailError, setEmailError] = useState('');
   const [rateLimitError, setRateLimitError] = useState('');
   const [enquiry, setEnquiry] = useState('');
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
+  const selectedCountry = COUNTRIES.find((c) => c.iso === country);
+
+  // Pre-select the visitor's country from their browser language.
+  useEffect(() => {
+    setCountry(guessCountry());
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -97,7 +105,9 @@ export default function Contact() {
     const _sanitised = {
       name: form.name.trim(),
       email: form.email.trim(),
-      phone: form.phone.trim(),
+      phone: form.phone.trim()
+        ? `${COUNTRIES.find((c) => c.iso === country)?.dial ?? ''} ${form.phone.trim().replace(/^0+/, '')}`.trim()
+        : '',
       service: form.service.trim(),
       message: form.message.trim(),
     };
@@ -132,7 +142,7 @@ export default function Contact() {
             LET&apos;S <span className="gold-text">ACTIVATE</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-xl leading-relaxed">
-            Ready to get moving? Coaching runs online, anywhere in South Africa. Reach out via the form below or email and AJ will get back to you as soon as possible.
+            Ready to get moving? Coaching runs online, anywhere in the world. Reach out via the form below or email and AJ will get back to you as soon as possible.
           </p>
         </div>
       </section>
@@ -223,14 +233,47 @@ export default function Contact() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
                       Phone
                     </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder="+27 XX XXX XXXX"
-                      maxLength={20}
-                    />
+                    <div className="flex gap-2">
+                      {/* Shows flag + code; the native list underneath shows full country names. */}
+                      <div
+                        className="relative flex items-center justify-center gap-1 rounded-lg text-sm text-white focus-within:outline focus-within:outline-2 focus-within:outline-[#C9A84C]"
+                        style={{
+                          background: 'var(--surface-2)',
+                          border: '1px solid var(--border)',
+                          width: '6.25rem',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <span aria-hidden="true">{selectedCountry?.flag}</span>
+                        <span aria-hidden="true">{selectedCountry?.dial}</span>
+                        <span aria-hidden="true" className="text-gray-500 text-xs">▾</span>
+                        <select
+                          aria-label="Country code"
+                          value={country}
+                          onChange={(e) => setCountry(e.target.value)}
+                          className="absolute inset-0 opacity-0 cursor-pointer"
+                          style={{ width: '100%', height: '100%' }}
+                        >
+                          {COUNTRIES.map((c) => (
+                            <option key={c.iso} value={c.iso}>
+                              {c.flag} {c.name} ({c.dial})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <input
+                        type="tel"
+                        name="phone"
+                        aria-label="Phone number"
+                        autoComplete="tel-national"
+                        inputMode="tel"
+                        value={form.phone}
+                        onChange={handleChange}
+                        placeholder="Number"
+                        maxLength={20}
+                        style={{ minWidth: 0, flex: 1 }}
+                      />
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">

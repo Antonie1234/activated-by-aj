@@ -222,7 +222,7 @@ export default async function Home() {
           </p>
 
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-300 mb-8">
-            Online Coaching &amp; Training Plans &middot; South Africa
+            Online Coaching &amp; Training Plans &middot; Worldwide
           </p>
 
           <div className="flex justify-center">

@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Where does coaching happen?',
-    a: "Coaching is online, anywhere in South Africa. You film your sessions on your phone, send the clips, and get video analysis, a training plan and live video calls. All you need is a phone and somewhere to play.",
+    a: "Coaching is online, anywhere in the world. You film your sessions on your phone, send the clips, and get video analysis, a training plan and live video calls. All you need is a phone and somewhere to play.",
   },
   {
     q: 'How do I book a session?',

@@ -7,13 +7,13 @@ import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
 
 export const metadata: Metadata = {
-  title: 'Online Padel, Tennis & Pickleball Coaching, South Africa',
+  title: 'Online Padel, Tennis & Pickleball Coaching',
   description:
-    'Online coaching in padel, tennis, pickleball, beach tennis and fitness across South Africa: video analysis, live video calls and training plans. All levels.',
+    'Online coaching in padel, tennis, pickleball, beach tennis and fitness, wherever you are: video analysis, live video calls and training plans. All levels.',
   alternates: { canonical: '/services' },
   openGraph: {
-    title: 'Online Padel, Tennis & Pickleball Coaching, South Africa',
-    description: 'Online coaching in padel, tennis, pickleball, beach tennis and fitness across South Africa: video analysis, live video calls and training plans. All levels.',
+    title: 'Online Padel, Tennis & Pickleball Coaching',
+    description: 'Online coaching in padel, tennis, pickleball, beach tennis and fitness, wherever you are: video analysis, live video calls and training plans. All levels.',
     url: '/services',
   },
 };

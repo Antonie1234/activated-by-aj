@@ -10,19 +10,19 @@ const geist = Geist({
 });
 
 const SITE_URL = "https://activatedbyaj.co.za";
-const DEFAULT_TITLE = "Activated by AJ – Online Padel & Tennis Coaching, South Africa";
+const DEFAULT_TITLE = "Activated by AJ – Online Padel & Tennis Coaching";
 const DEFAULT_DESCRIPTION =
-  "Online padel, tennis and pickleball coaching across South Africa with former ITF player AJ: video analysis, training plans and remote programmes, plus padel venue development for investors.";
+  "Online padel, tennis and pickleball coaching worldwide with former ITF player AJ: video analysis, training plans and remote programmes, plus padel venue development for investors.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   keywords: [
-    "online padel coaching South Africa",
-    "online tennis coaching South Africa",
-    "online pickleball coaching South Africa",
-    "tennis video analysis South Africa",
+    "online padel coaching",
+    "online tennis coaching",
+    "online pickleball coaching",
+    "tennis video analysis",
     "padel coaching",
     "padel venue development",
     "padel investment South Africa",
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
     siteName: "Activated by AJ",
-    locale: "en_ZA",
+    locale: "en",
     type: "website",
     images: [
       {
         url: "/hero-poster.jpg",
         width: 1280,
         height: 720,
-        alt: "Activated by AJ – online padel and tennis coaching in South Africa",
+        alt: "Activated by AJ – online padel and tennis coaching",
       },
     ],
   },
@@ -69,7 +69,7 @@ const structuredData = {
   "logo": `${SITE_URL}/logo.png`,
   "image": `${SITE_URL}/hero-poster.jpg`,
   "email": "activatedbookingsbyaj@gmail.com",
-  "areaServed": { "@type": "Country", "name": "South Africa" },
+  "areaServed": "Worldwide",
   "sameAs": ["https://www.instagram.com/activatedbyaj_"],
 };
 
@@ -79,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-ZA">
+    <html lang="en">
       <head>
         <link rel="preload" href="/hero-poster.jpg" as="image" fetchPriority="high" />
       </head>

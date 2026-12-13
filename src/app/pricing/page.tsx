@@ -7,11 +7,11 @@ import LogoWatermark from '@/components/LogoWatermark';
 export const metadata: Metadata = {
   title: 'Online Coaching Prices – Activated by AJ',
   description:
-    'Online coaching rates for padel, tennis, pickleball and beach tennis across South Africa. No lock-in contracts.',
+    'Online coaching rates for padel, tennis, pickleball and beach tennis, wherever you are. No lock-in contracts.',
   alternates: { canonical: '/pricing' },
   openGraph: {
     title: 'Online Coaching Prices – Activated by AJ',
-    description: 'Online coaching rates for padel, tennis, pickleball and beach tennis across South Africa. No lock-in contracts.',
+    description: 'Online coaching rates for padel, tennis, pickleball and beach tennis, wherever you are. No lock-in contracts.',
     url: '/pricing',
   },
 };
