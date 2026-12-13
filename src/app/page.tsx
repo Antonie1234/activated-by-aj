@@ -17,6 +17,13 @@ const SHOW_REFLECT_MOTION = false;
 export const dynamic = 'force-dynamic';
 
 
+const REEL = [
+  { src: '/redesign/g1.jpg', alt: 'AJ hitting a backhand dink' },
+  { src: '/redesign/g2.jpg', alt: 'AJ stretching for a forehand volley' },
+  { src: '/redesign/g3.jpg', alt: 'AJ ready at the kitchen line' },
+  { src: '/redesign/g5.jpg', alt: 'AJ hitting a forehand at the net' },
+];
+
 const FACTS = [
   ['Tennis background', 'ITF ranked'],
   ['South Africa ranking', 'Top 50 national'],
@@ -98,7 +105,7 @@ export default async function Home() {
         <div className="bgmedia" aria-hidden="true">
           {/* Pickleball video slot: swap for AJ's clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/pickleball.jpg"><source src="/redesign/pickleball.mp4" type="video/mp4" /></video> */}
-          <img src="/redesign/pickleball.jpg" alt="" />
+          <video autoPlay muted loop playsInline poster="/redesign/pickleball-poster.jpg"><source src="/redesign/pickleball.mp4" type="video/mp4" /></video>
         </div>
         <div className="wrap">
           <div className="head rv">
@@ -176,6 +183,28 @@ export default async function Home() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="band reel" id="reel">
+        <div className="wrap">
+          <div className="head rv">
+            <h2>On court</h2>
+            <span className="cap">From the archive · <b>More coming</b></span>
+          </div>
+        </div>
+        <div className="strip rv" id="strip" tabIndex={0}>
+          {REEL.map((r) => (
+            <figure key={r.src} className="fr">
+              <i className="c1" />
+              <i className="c2" />
+              <img src={r.src} alt={r.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+        <div className="wrap sbtns">
+          <button type="button" id="sprev" aria-label="Previous photo">←</button>
+          <button type="button" id="snext" aria-label="Next photo">→</button>
         </div>
       </section>
 

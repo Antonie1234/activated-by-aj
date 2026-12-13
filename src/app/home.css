@@ -151,3 +151,14 @@
 .cx .ft-legal{display:flex;flex-wrap:wrap;gap:8px 20px}.cx .ft-legal a{text-decoration:none}
 @media(max-width:900px){.cx .ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .ft-brand{grid-column:1/-1}}
 @media(max-width:480px){.cx .ft-top{grid-template-columns:minmax(0,1fr)}}
+
+.cx .reel{border-bottom:1px solid var(--line);padding-left:0;padding-right:0}
+.cx .reel .wrap{padding:0 max(5vw,16px)}
+.cx .reel h2{font-size:clamp(52px,9vw,120px)}
+.cx .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.cx .strip::-webkit-scrollbar{display:none}
+.cx .strip figure{flex:none;width:min(78vw,560px);margin:0;scroll-snap-align:start;padding:12px}
+.cx .strip img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.cx .sbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.cx .sbtns button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.cx .sbtns button:hover{border-color:var(--gold);color:var(--gold)}

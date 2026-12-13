@@ -43,7 +43,32 @@ export default function HomeEffects() {
       if (sec) spy.observe(sec);
     });
 
+    // Archive strip: Previous / Next buttons and arrow keys.
+    const strip = document.getElementById('strip');
+    const step = (d: number) => {
+      const f = strip?.querySelector('figure');
+      if (strip && f) strip.scrollBy({ left: d * (f.offsetWidth + 16), behavior: 'smooth' });
+    };
+    const prev = () => step(-1);
+    const next = () => step(1);
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    document.getElementById('sprev')?.addEventListener('click', prev);
+    document.getElementById('snext')?.addEventListener('click', next);
+    strip?.addEventListener('keydown', key);
+
+    // Background videos: make sure muted autoplay starts on mobile.
+    document.querySelectorAll<HTMLVideoElement>('.cx video').forEach((v) => {
+      v.muted = true;
+      v.play().catch(() => {});
+    });
+
     return () => {
+      document.getElementById('sprev')?.removeEventListener('click', prev);
+      document.getElementById('snext')?.removeEventListener('click', next);
+      strip?.removeEventListener('keydown', key);
       reveal?.disconnect();
       spy.disconnect();
       document.documentElement.classList.remove('cx-js');
