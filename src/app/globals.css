@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
+  --background: #070d16;
   --foreground: #ffffff;
   --brand-blue: #1a6fd4;
   --brand-blue-light: #3b8fe8;
   /* ── Two-tone accent system ── */
-  --brand-gold: #4A7FA5;          /* marble blue — CTAs, stars, labels, numbers */
-  --brand-gold-light: #6A9EC0;    /* lighter blue for gradients */
+  --brand-gold: #C8A951;          /* redesign: brand gold for CTAs, stars, labels, numbers */
+  --brand-gold-light: #DDBF6A;    /* lighter gold for gradients */
   --brand-platinum: #E8F4FD;      /* cool platinum — dividers, borders, structure */
   /* Gold — the second brand colour: main calls to action and headline highlights */
   --accent-gold: #C9A84C;
@@ -19,9 +19,9 @@
   --color-platinum: #E8F4FD;
   --color-navy: #0D1B2A;
   --color-black: #000000;
-  --surface: #111111;
-  --surface-2: #1a1a1a;
-  --border: #2a2a2a;
+  --surface: #0D1B2A;
+  --surface-2: #12233a;
+  --border: #1d2b3b;
 }
 
 @theme inline {
@@ -45,6 +45,12 @@ body {
   font-family: var(--font-geist-sans), 'Arial', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Redesign: condensed display type for page headings site-wide */
+h1, h2 {
+  font-family: var(--font-cx-display), 'Arial Narrow', Impact, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 /* ── Global body text size ── */

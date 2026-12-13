@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Barlow_Condensed, Geist } from "next/font/google";
 import "./globals.css";
+import "./home.css";
 import ConditionalSiteChrome from "@/components/ConditionalSiteChrome";
 import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const display = Barlow_Condensed({
+  variable: "--font-cx-display",
+  subsets: ["latin"],
+  weight: ["600", "800", "900"],
 });
 
 const SITE_URL = "https://activatedbyaj.co.za";
@@ -83,7 +90,7 @@ export default function RootLayout({
       <head>
         <link rel="preload" href="/hero-poster.jpg" as="image" fetchPriority="high" />
       </head>
-      <body className={`${geist.variable} antialiased`}>
+      <body className={`${geist.variable} ${display.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

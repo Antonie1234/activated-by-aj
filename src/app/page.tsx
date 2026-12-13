@@ -1,17 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Barlow_Condensed } from 'next/font/google';
 import HomeEffects from '@/components/HomeEffects';
 import ReflectMotionLogo from '@/components/ReflectMotionLogo';
 import { readTestimonials } from '@/lib/testimonials';
-import './home.css';
-
-const display = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['600', '800', '900'],
-  variable: '--font-cx-display',
-});
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -20,14 +12,6 @@ export const metadata: Metadata = {
 // Newly approved reviews show without a redeploy.
 export const dynamic = 'force-dynamic';
 
-const NAV = [
-  { href: '#padel', label: 'Padel' },
-  { href: '#pickleball', label: 'Pickleball' },
-  { href: '#coaching', label: 'Coaching' },
-  { href: '#web', label: 'Web design' },
-  { href: '#reviews', label: 'Reviews' },
-  { href: '#partners', label: 'Partners' },
-];
 
 const FACTS = [
   ['Tennis background', 'ITF ranked'],
@@ -50,21 +34,9 @@ export default async function Home() {
   const reviews = (await readTestimonials()).slice(0, 3);
 
   return (
-    <div className={`cx ${display.variable}`}>
+    <div className="cx">
       <HomeEffects />
 
-      <nav className="pill" aria-label="Main">
-        <Link className="logo" href="/">
-          <img src="/redesign/mark.png" alt="" width={26} height={26} />
-          Activated
-        </Link>
-        <div className="links">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href}>{n.label}</a>
-          ))}
-        </div>
-        <Link className="cta" href="/contact">Let&apos;s talk</Link>
-      </nav>
 
       <header className="hero" id="top">
         <div className="media">
@@ -245,17 +217,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer>
-        <img src="/redesign/logo.png" alt="Activated by AJ logo" width={120} style={{ height: 'auto' }} />
-        <nav aria-label="Footer">
-          <Link href="/about">About</Link>
-          <Link href="/testimonials">Reviews</Link>
-          <Link href="/contact">Contact</Link>
-          <Link href="/privacy-policy">Privacy policy</Link>
-          <Link href="/terms-of-service">Terms</Link>
-        </nav>
-        <span>Online across South Africa</span>
-      </footer>
     </div>
   );
 }
