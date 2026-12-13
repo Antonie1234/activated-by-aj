@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const LINKS = [
+  { section: 'tennis', label: 'Tennis' },
   { section: 'padel', label: 'Padel' },
   { section: 'pickleball', label: 'Pickleball' },
-  { section: 'coaching', label: 'Coaching' },
   { section: 'web', label: 'Web design', page: '/web-design' },
   { section: 'reviews', label: 'Reviews', page: '/testimonials' },
 ];

@@ -50,10 +50,10 @@ export default async function Home() {
         </div>
         <div className="shade" />
         <div className="in">
-          <span className="cap rv">Padel · Pickleball · Coaching · Web design · <b>Online across South Africa</b></span>
+          <span className="cap rv">Tennis · Padel · Pickleball · Web design · <b>Online worldwide</b></span>
           <h1 className="rv">Get<br />Activated</h1>
           <div className="row rv">
-            <p className="intro">Hey guys. I&apos;m AJ. Coach, player, and builder. I help players get better, help clubs get padel right, and help small businesses get online. All online, all across South Africa.</p>
+            <p className="intro">Hey guys. I&apos;m AJ. Coach, player, and builder. I help players get better, help clubs get padel right, and help small businesses get online. All online, all across the world.</p>
             <a className="btn" href="#padel">See what we do</a>
           </div>
         </div>
@@ -115,16 +115,16 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="band sec" id="coaching">
+      <section className="band sec" id="tennis">
         <div className="wrap">
           <div className="head rv">
-            <h2>Coaching</h2>
-            <span className="cap">Tennis · Padel · Pickleball · Beach tennis · <b>Online</b></span>
+            <h2>Tennis coaching</h2>
+            <span className="cap">Former ITF player · Video review · <b>Online</b></span>
           </div>
           <div className="grid">
             <Frame><figure className="ph2"><img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" /></figure></Frame>
             <div className="copy rv">
-              <p className="lead">Send me your video. I&apos;ll tell you exactly what to fix, and how.</p>
+              <p className="lead">Send me your tennis video. I&apos;ll tell you exactly what to fix, and how.</p>
               <p>No fluff. I watch your game, pick the one or two things that&apos;ll make the biggest difference, and give you drills to fix them. Technique only, all online.</p>
               <div className="steps">
                 <div><span className="cap"><b>Step one</b></span><strong>Film it</strong><span className="s">A few minutes of you playing, on your phone.</span></div>
@@ -211,7 +211,7 @@ export default async function Home() {
 
       <section className="band close" id="talk">
         <div className="wrap">
-          <span className="cap rv">Padel · Pickleball · Coaching · Web design</span>
+          <span className="cap rv">Tennis · Padel · Pickleball · Web design</span>
           <h2 className="rv">Let&apos;s do it<span>now.</span></h2>
           <div className="row rv">
             <p style={{ margin: 0, maxWidth: '46ch', color: '#d2dde7' }}>Got a question, a project, or a video of your game? Send me a message and I&apos;ll get back to you personally.</p>

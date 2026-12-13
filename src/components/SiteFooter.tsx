@@ -23,7 +23,7 @@ export default function SiteFooter() {
           ))}
           <a href="https://www.instagram.com/activatedbyaj_" target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
-        <span>Online across South Africa</span>
+        <span>Online worldwide</span>
       </footer>
     </div>
   );
