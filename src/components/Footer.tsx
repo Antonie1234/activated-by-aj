@@ -78,7 +78,15 @@ export default function Footer() {
               Get In Touch
             </h3>
             <div className="flex flex-col gap-3">
-              <p className="text-gray-400 text-sm">Johannesburg, Gauteng, South Africa</p>
+              <span className="text-gray-400 text-sm">Johannesburg, Gauteng, South Africa</span>
+              <a
+                href="https://wa.me/27713325218"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 text-sm hover:text-white transition-colors"
+              >
+                WhatsApp AJ
+              </a>
               <a
                 href="mailto:activatedbookingsbyaj@gmail.com"
                 className="text-gray-400 text-sm hover:text-white transition-colors break-all"

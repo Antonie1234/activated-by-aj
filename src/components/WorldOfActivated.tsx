@@ -49,6 +49,27 @@ function autoplayRef(el: HTMLVideoElement | null): void {
   el.play().catch(() => { /* ignore — will retry once user interacts */ });
 }
 
+// Grid tiles: download and play a video only while it is on screen, so the
+// page doesn't pull every gallery video over mobile data on first load.
+// (React 19 runs the returned function when the element unmounts.)
+function lazyVideoRef(el: HTMLVideoElement | null): void | (() => void) {
+  if (!el) return;
+  el.muted = true;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        if (el.preload !== 'auto') el.preload = 'auto';
+        el.play().catch(() => { /* autoplay blocked — poster stays */ });
+      } else {
+        el.pause();
+      }
+    },
+    { rootMargin: '200px 0px' },
+  );
+  observer.observe(el);
+  return () => observer.disconnect();
+}
+
 /**
  * gallery-order.json entries should be "/gallery/<file>" but tolerate bare
  * filenames ("tennis-1.jpg") and missing leading slashes so a hand-edited
@@ -309,12 +330,11 @@ export default function WorldOfActivated() {
                 >
                   {video ? (
                     <video
-                      ref={autoplayRef}
-                      autoPlay
+                      ref={lazyVideoRef}
                       muted
                       loop
                       playsInline
-                      preload="auto"
+                      preload="none"
                       src={src}
                       poster={posterFor(src)}
                       className="gallery-video w-full h-full object-cover"

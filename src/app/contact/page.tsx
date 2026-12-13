@@ -15,6 +15,36 @@ function isValidEmail(email: string): boolean {
   return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
 }
 
+const WHATSAPP_NUMBER = '27713325218';
+const CONTACT_EMAIL = 'activatedbookingsbyaj@gmail.com';
+
+const SERVICE_LABELS: Record<string, string> = {
+  tennis: 'Tennis Coaching',
+  padel: 'Padel Coaching',
+  pickleball: 'Pickleball Coaching',
+  beach: 'Beach Tennis',
+  fitness: 'Fitness & Conditioning',
+  movement: 'Movement & Outdoor',
+  programs: 'Programs & Plans',
+  investor: 'Investor Enquiry',
+  mixed: 'Multiple / Not Sure',
+};
+
+// Builds the enquiry text that is handed to WhatsApp or email.
+// Nothing is stored on this website: the visitor sends it from their own app.
+function buildEnquiry(f: { name: string; email: string; phone: string; service: string; message: string }): string {
+  return [
+    `Hi AJ, I'd like to get in touch via activatedbyaj.co.za.`,
+    ``,
+    `Name: ${f.name}`,
+    `Email: ${f.email}`,
+    f.phone ? `Phone: ${f.phone}` : '',
+    f.service ? `Interested in: ${SERVICE_LABELS[f.service] ?? f.service}` : '',
+    ``,
+    f.message,
+  ].filter((line, i, arr) => line !== '' || arr[i - 1] !== '').join('\n');
+}
+
 const RATE_LIMIT_KEY = 'aj_contact_last_submit';
 const RATE_LIMIT_MS = 60_000; // 60 seconds
 
@@ -30,9 +60,9 @@ export default function Contact() {
   // Honeypot — invisible to real users, bots fill it automatically
   const [honeypot, setHoneypot] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [emailError, setEmailError] = useState('');
   const [rateLimitError, setRateLimitError] = useState('');
+  const [enquiry, setEnquiry] = useState('');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -44,7 +74,7 @@ export default function Contact() {
     if (rateLimitError) setRateLimitError('');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     // Honeypot check — silently drop if a bot filled the hidden field
@@ -72,11 +102,12 @@ export default function Contact() {
       message: form.message.trim(),
     };
 
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1000));
+    const text = buildEnquiry(_sanitised);
+    setEnquiry(text);
+    // Open WhatsApp straight from the click so pop-up blockers allow it.
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
     setSubmitted(true);
-    setLoading(false);
   };
 
   return (
@@ -197,7 +228,7 @@ export default function Contact() {
                       name="phone"
                       value={form.phone}
                       onChange={handleChange}
-                      placeholder="+61 4XX XXX XXX"
+                      placeholder="+27 XX XXX XXXX"
                       maxLength={20}
                     />
                   </div>
@@ -255,14 +286,14 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  disabled={loading}
                   className="btn-gold w-full"
-                  style={{ opacity: loading ? 0.7 : 1 }}
                 >
-                  {loading ? 'Sending...' : "Let's Activate →"}
+                  Send via WhatsApp →
                 </button>
-                <p className="text-gray-600 text-xs mt-3 text-center">
-                  Your details are kept private and never shared.
+                <p className="text-gray-500 text-xs mt-3 text-center leading-relaxed">
+                  Your message opens in WhatsApp, ready to send to AJ. Your details are used only to reply to
+                  your enquiry and are never sold or shared. See our{' '}
+                  <a href="/privacy-policy" className="underline hover:text-white">Privacy Policy</a>.
                 </p>
               </form>
             ) : (
@@ -272,17 +303,28 @@ export default function Contact() {
               >
                 <div className="text-5xl mb-4">⚡</div>
                 <h3 className="text-2xl font-black text-white mb-3" style={{ letterSpacing: '-0.02em' }}>
-                  MESSAGE SENT!
+                  ALMOST THERE
                 </h3>
                 <p className="text-gray-400 leading-relaxed">
-                  Thanks for reaching out. AJ will be in touch shortly.
+                  Your message is ready in WhatsApp. Tap <strong className="text-white">Send</strong> there and AJ
+                  will get back to you within 24 hours.
                 </p>
-                <a
-                  href="mailto:activatedbookingsbyaj@gmail.com"
-                  className="btn-gold mt-8 inline-block"
-                >
-                  Send Another Email
-                </a>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enquiry)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold"
+                  >
+                    Open WhatsApp Again
+                  </a>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Enquiry via activatedbyaj.co.za')}&body=${encodeURIComponent(enquiry)}`}
+                    className="btn-outline"
+                  >
+                    Send by Email Instead
+                  </a>
+                </div>
               </div>
             )}
           </div>

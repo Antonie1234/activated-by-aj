@@ -48,3 +48,7 @@ data/
 # unused raw video sources (compressed .mp4 versions are tracked and used)
 public/hero-bg-aj.mov
 public/tennis-montage.mov
+
+# Original phone videos: very large and contain GPS location. Never publish.
+*.mov
+*.MOV

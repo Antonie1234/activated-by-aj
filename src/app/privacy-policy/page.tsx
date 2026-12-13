@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
 
           {/* Intro */}
           <p className="text-gray-300 leading-relaxed mb-10">
-            Activated (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a racquet sport coaching, lifestyle, and digital services brand based in Johannesburg, Gauteng, South Africa. We are committed to protecting your personal information and handling it responsibly in accordance with the <em>Protection of Personal Information Act 4 of 2013</em> (POPIA).
+            Activated by AJ (&ldquo;Activated&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a racquet sport coaching, lifestyle, and digital services brand based in Johannesburg, Gauteng, South Africa. We are committed to protecting your personal information and handling it responsibly in accordance with the <em>Protection of Personal Information Act 4 of 2013</em> (POPIA).
           </p>
           <div style={{ width: '36px', height: '2px', background: '#C8A951', marginBottom: '40px' }} />
 
@@ -63,7 +63,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc list-inside space-y-1 pl-2">
               <li>Your name and contact details (email address, phone number)</li>
               <li>Information about the services you are interested in</li>
-              <li>Messages and enquiries you send through our contact form</li>
+              <li>Messages and enquiries you send through our contact form (these are sent to us via WhatsApp or email from your own device; our website does not store them)</li>
               <li>Reviews and testimonials you choose to submit</li>
               <li>Payment information (processed securely by third-party payment providers — we do not store card details)</li>
             </ul>
@@ -113,14 +113,17 @@ export default function PrivacyPolicy() {
             <p>Our website may contain links to third-party websites. We are not responsible for the privacy practices of those sites and encourage you to review their privacy policies independently.</p>
             <p>We use the following third-party services which may collect data according to their own privacy policies:</p>
             <ul className="list-disc list-inside space-y-1 pl-2">
-              <li>Google Fonts — for typography</li>
-              <li>Vercel / hosting providers — for website delivery</li>
+              <li>WhatsApp (Meta) — to receive the enquiries and reviews you choose to send us</li>
+              <li>Vercel — website hosting and privacy-friendly, cookie-free visitor statistics</li>
+              <li>Gmail (Google) — for email correspondence</li>
+              <li>Instagram (Meta) — if you contact us through social media</li>
             </ul>
+            <p>Some of these providers process information on servers outside South Africa. Where this happens, we rely on providers that are bound by data protection laws or agreements offering protection comparable to POPIA.</p>
           </Section>
 
           <Section heading="8. Cookies">
-            <p>Our website may use cookies and similar technologies to enhance your browsing experience and collect anonymous usage statistics. Cookies do not identify you personally.</p>
-            <p>You can configure your browser to refuse cookies. Doing so may affect the functionality of some parts of the website.</p>
+            <p>Our website does not use advertising or tracking cookies. Visitor statistics are collected without cookies and do not identify you personally.</p>
+            <p>We store a small, non-personal timestamp in your browser to prevent duplicate form submissions. A secure login cookie is used only in our private admin area.</p>
           </Section>
 
           <Section heading="9. Data Security">
@@ -149,7 +152,8 @@ export default function PrivacyPolicy() {
           <Section heading="14. Contact Us">
             <p>For any privacy-related enquiries, access requests, or complaints, please contact us at:</p>
             <p>
-              <strong className="text-white">Activated</strong><br />
+              <strong className="text-white">Activated by AJ</strong><br />
+              Information Officer: AJ Nortje<br />
               Johannesburg, Gauteng, South Africa<br />
               Email:{' '}
               <a

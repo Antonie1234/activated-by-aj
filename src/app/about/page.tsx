@@ -222,6 +222,7 @@ export default function About() {
                 muted
                 loop
                 playsInline
+                preload="metadata"
                 style={{
                   width: '100%',
                   maxHeight: '520px',

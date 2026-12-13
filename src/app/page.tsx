@@ -176,7 +176,7 @@ export default async function Home() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-24 pb-20">
           <div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-8"
+            className="inline-flex flex-wrap justify-center items-center gap-x-1.5 sm:gap-2 gap-y-1 max-w-full px-3 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest whitespace-nowrap mb-8"
             style={{
               background: 'rgba(74,127,165,0.12)',
               border: '1px solid rgba(74,127,165,0.3)',

@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import GoldDivider from './GoldDivider';
+import WhatsAppButton from './WhatsAppButton';
 
 /**
  * Renders Navbar / GoldDivider / Footer for all routes EXCEPT /admin/*.
@@ -27,6 +28,7 @@ export default function ConditionalSiteChrome({
         <>
           <GoldDivider />
           <Footer />
+          <WhatsAppButton />
         </>
       )}
     </>

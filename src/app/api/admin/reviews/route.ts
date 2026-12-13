@@ -102,7 +102,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[POST /api/admin/reviews]', err);
-    const detail = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: 'Server error.', detail }, { status: 500 });
+    return NextResponse.json({ error: 'Server error.' }, { status: 500 });
   }
 }

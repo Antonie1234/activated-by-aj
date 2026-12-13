@@ -71,9 +71,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[POST /api/reviews]', err);
-    const detail = err instanceof Error ? err.message : String(err);
     return NextResponse.json(
-      { error: 'Something went wrong. Please try again.', detail },
+      { error: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }

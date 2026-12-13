@@ -30,7 +30,8 @@ function LoginScreen({ onAuth }: { onAuth: () => void }) {
       if (res.ok) {
         onAuth();
       } else {
-        setErr('Incorrect password.');
+        const data = await res.json().catch(() => ({}));
+        setErr((data as { error?: string }).error ?? 'Incorrect password.');
         setPw('');
       }
     } catch {

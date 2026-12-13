@@ -104,6 +104,20 @@ export default function LeaveReview() {
       return;
     }
 
+    // Send the review to AJ on WhatsApp so it is never lost. The site's own
+    // storage on Vercel is temporary, so this is the copy AJ keeps.
+    const stars = '★'.repeat(rating);
+    const text = [
+      `New review for Activated by AJ (via activatedbyaj.co.za)`,
+      ``,
+      `Name: ${form.name.trim()}`,
+      `Sport: ${form.sport}`,
+      `Rating: ${stars} (${rating}/5)`,
+      ``,
+      form.message.trim(),
+    ].join('\n');
+    window.open(`https://wa.me/27713325218?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+
     setLoading(true);
     try {
       const res = await fetch('/api/reviews', {
@@ -190,7 +204,7 @@ export default function LeaveReview() {
                 Thank You!
               </h2>
               <p className="leading-relaxed max-w-md mx-auto mb-8" style={{ color: '#4A7FA5' }}>
-                Your review has been received and will appear once approved.
+                Tap Send in WhatsApp to deliver your review to AJ. It will appear on the site once approved.
               </p>
               <Link href="/" className="btn-gold">
                 Back to Home
