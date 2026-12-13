@@ -42,7 +42,7 @@ export default function TermsOfService() {
           <h1 className="text-5xl sm:text-6xl font-black text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
             TERMS OF SERVICE
           </h1>
-          <p className="text-gray-500 text-sm">Last updated: June 2026</p>
+          <p className="text-gray-500 text-sm">Last updated: December 2026</p>
         </div>
       </section>
 
@@ -54,7 +54,7 @@ export default function TermsOfService() {
 
           {/* Intro */}
           <p className="text-gray-300 leading-relaxed mb-10">
-            These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the services offered by Activated (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a racquet sport coaching, lifestyle, and digital services brand based in Sydney, New South Wales, Australia. By booking, engaging, or using our services, you (&ldquo;you&rdquo;, &ldquo;the Client&rdquo;) agree to be bound by these Terms. Please read them carefully.
+            These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the services offered by Activated (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a racquet sport coaching, lifestyle, and digital services brand based in Johannesburg, Gauteng, South Africa. By booking, engaging, or using our services, you (&ldquo;you&rdquo;, &ldquo;the Client&rdquo;) agree to be bound by these Terms. Please read them carefully.
           </p>
           <div style={{ width: '36px', height: '2px', background: '#C8A951', marginBottom: '40px' }} />
 
@@ -77,7 +77,7 @@ export default function TermsOfService() {
           <Section heading="3. Payment">
             <p>Payment terms will be confirmed at the time of booking. For coaching sessions, payment is typically required prior to or at the time of each session unless a package arrangement has been agreed in advance.</p>
             <p>For digital services projects, payment is structured according to the agreed milestones or schedule set out in the project agreement. A deposit is typically required before work commences.</p>
-            <p>We accept payment via the methods specified at the time of booking. All prices are in Australian Dollars (AUD) unless otherwise stated. Goods and Services Tax (GST) may apply where applicable.</p>
+            <p>We accept payment via the methods specified at the time of booking. All prices are in South African Rand (ZAR) unless otherwise stated. Value-Added Tax (VAT) will be added where applicable.</p>
             <p>Invoices not paid by their due date may incur a late payment fee or may result in services being paused until payment is received.</p>
           </Section>
 
@@ -107,7 +107,7 @@ export default function TermsOfService() {
           <Section heading="7. Limitation of Liability">
             <p>To the maximum extent permitted by applicable law, Activated and its representatives will not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or in connection with your use of our services.</p>
             <p>Our total liability to you in respect of any claim arising out of or in connection with these Terms or the services will not exceed the amount you have paid to us in the 30 days preceding the event giving rise to the claim.</p>
-            <p>Nothing in these Terms excludes or limits liability that cannot be excluded or limited under Australian consumer protection law, including the <em>Australian Consumer Law</em> (Schedule 2 of the <em>Competition and Consumer Act 2010</em> (Cth)).</p>
+            <p>Nothing in these Terms excludes or limits liability that cannot be excluded or limited under South African law, including the <em>Consumer Protection Act 68 of 2008</em>.</p>
           </Section>
 
           <Section heading="8. Intellectual Property">
@@ -126,7 +126,7 @@ export default function TermsOfService() {
           </Section>
 
           <Section heading="11. Governing Law and Jurisdiction">
-            <p>These Terms are governed by the laws of New South Wales, Australia. Any disputes arising under or in connection with these Terms will be subject to the exclusive jurisdiction of the courts of New South Wales, Australia.</p>
+            <p>These Terms are governed by the laws of the Republic of South Africa. Any disputes arising under or in connection with these Terms will be subject to the jurisdiction of the courts of South Africa, Gauteng.</p>
           </Section>
 
           <Section heading="12. Changes to These Terms">
@@ -137,7 +137,7 @@ export default function TermsOfService() {
             <p>For any questions about these Terms, please contact us at:</p>
             <p>
               <strong className="text-white">Activated</strong><br />
-              Sydney, New South Wales, Australia<br />
+              Johannesburg, Gauteng, South Africa<br />
               Email:{' '}
               <a
                 href="mailto:activatedbookingsbyaj@gmail.com"

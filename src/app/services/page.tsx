@@ -7,12 +7,12 @@ import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
 
 export const metadata: Metadata = {
-  title: 'Padel, Tennis & Pickleball Coaching Sydney',
+  title: 'Padel, Tennis & Pickleball Coaching Johannesburg',
   description:
     'Private and group coaching in padel, tennis, pickleball, beach tennis and fitness. All levels, from beginner to competitive.',
   alternates: { canonical: '/services' },
   openGraph: {
-    title: 'Padel, Tennis & Pickleball Coaching Sydney',
+    title: 'Padel, Tennis & Pickleball Coaching Johannesburg',
     description: 'Private and group coaching in padel, tennis, pickleball, beach tennis and fitness. All levels, from beginner to competitive.',
     url: '/services',
   },

@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
           <h1 className="text-5xl sm:text-6xl font-black text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
             PRIVACY POLICY
           </h1>
-          <p className="text-gray-500 text-sm">Last updated: June 2026</p>
+          <p className="text-gray-500 text-sm">Last updated: December 2026</p>
         </div>
       </section>
 
@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
 
           {/* Intro */}
           <p className="text-gray-300 leading-relaxed mb-10">
-            Activated (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a racquet sport coaching, lifestyle, and digital services brand based in Sydney, New South Wales, Australia. We are committed to protecting your personal information and handling it responsibly in accordance with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs).
+            Activated (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a racquet sport coaching, lifestyle, and digital services brand based in Johannesburg, Gauteng, South Africa. We are committed to protecting your personal information and handling it responsibly in accordance with the <em>Protection of Personal Information Act 4 of 2013</em> (POPIA).
           </p>
           <div style={{ width: '36px', height: '2px', background: '#C8A951', marginBottom: '40px' }} />
 
@@ -133,13 +133,13 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section heading="11. Accessing and Correcting Your Information">
-            <p>Under the Australian Privacy Principles, you have the right to access personal information we hold about you and to request corrections if that information is inaccurate, incomplete, or out of date.</p>
+            <p>Under POPIA, you have the right to access the personal information we hold about you, to ask us to correct or delete it if it is inaccurate, incomplete, out of date or no longer needed, and to object to its use for direct marketing.</p>
             <p>To make an access or correction request, please contact us at the email address below. We will respond within a reasonable time (ordinarily within 30 days). We may need to verify your identity before fulfilling your request.</p>
           </Section>
 
           <Section heading="12. Complaints">
-            <p>If you believe we have breached the Australian Privacy Principles or mishandled your personal information, please contact us first so we can attempt to resolve the matter directly.</p>
-            <p>If you are not satisfied with our response, you may lodge a complaint with the Office of the Australian Information Commissioner (OAIC) at <a href="https://www.oaic.gov.au" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#C8A951' }}>www.oaic.gov.au</a>.</p>
+            <p>If you believe we have breached POPIA or mishandled your personal information, please contact us first so we can attempt to resolve the matter directly.</p>
+            <p>If you are not satisfied with our response, you may lodge a complaint with the Information Regulator (South Africa) at <a href="https://inforegulator.org.za" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#C8A951' }}>inforegulator.org.za</a>.</p>
           </Section>
 
           <Section heading="13. Changes to This Policy">
@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
             <p>For any privacy-related enquiries, access requests, or complaints, please contact us at:</p>
             <p>
               <strong className="text-white">Activated</strong><br />
-              Sydney, New South Wales, Australia<br />
+              Johannesburg, Gauteng, South Africa<br />
               Email:{' '}
               <a
                 href="mailto:activatedbookingsbyaj@gmail.com"

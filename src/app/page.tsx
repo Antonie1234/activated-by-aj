@@ -222,7 +222,7 @@ export default async function Home() {
           </p>
 
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-300 mb-8">
-            Padel, Tennis &amp; Pickleball Coaching &middot; Sydney, NSW
+            Padel, Tennis &amp; Pickleball Coaching &middot; Johannesburg, South Africa
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

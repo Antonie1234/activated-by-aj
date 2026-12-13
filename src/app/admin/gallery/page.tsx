@@ -374,7 +374,7 @@ function ReviewsTab() {
     } catch { setMsg({ text: 'Network error.', ok: false }); } finally { setActing(null); }
   };
 
-  const fmt = (iso: string) => new Date(iso).toLocaleString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const fmt = (iso: string) => new Date(iso).toLocaleString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   return (
     <>

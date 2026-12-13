@@ -10,22 +10,22 @@ const geist = Geist({
 });
 
 const SITE_URL = "https://activatedbyaj.co.za";
-const DEFAULT_TITLE = "Activated by AJ – Padel & Tennis Coach, Sydney";
+const DEFAULT_TITLE = "Activated by AJ – Padel & Tennis Coach, Johannesburg";
 const DEFAULT_DESCRIPTION =
-  "Padel, tennis and pickleball coaching in Sydney with former ITF player AJ, plus padel venue development for investors.";
+  "Padel, tennis and pickleball coaching in Johannesburg with former ITF player AJ, plus padel venue development for investors.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   keywords: [
-    "padel coach Sydney",
-    "tennis coach Sydney",
-    "pickleball coach Sydney",
-    "beach tennis Sydney",
+    "padel coach Johannesburg",
+    "tennis coach Johannesburg",
+    "pickleball coach Johannesburg",
+    "beach tennis Johannesburg",
     "padel coaching",
     "padel venue development",
-    "padel investment Australia",
+    "padel investment South Africa",
     "Activated by AJ",
   ],
   icons: {
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
     siteName: "Activated by AJ",
-    locale: "en_AU",
+    locale: "en_ZA",
     type: "website",
     images: [
       {
         url: "/hero-poster.jpg",
         width: 1280,
         height: 720,
-        alt: "Activated by AJ – padel and tennis coaching in Sydney",
+        alt: "Activated by AJ – padel and tennis coaching in Johannesburg",
       },
     ],
   },
@@ -71,11 +71,11 @@ const structuredData = {
   "email": "activatedbookingsbyaj@gmail.com",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Sydney",
-    "addressRegion": "NSW",
-    "addressCountry": "AU",
+    "addressLocality": "Johannesburg",
+    "addressRegion": "Gauteng",
+    "addressCountry": "ZA",
   },
-  "areaServed": { "@type": "City", "name": "Sydney" },
+  "areaServed": { "@type": "City", "name": "Johannesburg" },
   "sameAs": ["https://www.instagram.com/activatedbyaj_"],
 };
 
@@ -85,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-AU">
+    <html lang="en-ZA">
       <head>
         <link rel="preload" href="/hero-poster.jpg" as="image" fetchPriority="high" />
       </head>

@@ -60,7 +60,7 @@ export default function InvestorPathway() {
           </h1>
 
           <p className="text-gray-300 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed mb-10">
-            Padel is one of the fastest-growing racquet sports in the world, and court supply in Australia is still catching up with demand.
+            Padel is one of the fastest-growing racquet sports in the world, and court supply in South Africa is still catching up with demand.
             Interested in investing in padel? We&apos;ll show you how a venue comes together, from site and concept to investors, build and launch.
           </p>
           <Link href="/contact" className="btn-primary">

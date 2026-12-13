@@ -66,7 +66,7 @@ export default function AdminReviews() {
   };
 
   const formatDate = (iso: string) =>
-    new Date(iso).toLocaleString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    new Date(iso).toLocaleString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   return (
     <div style={{ background: '#0D1B2A', minHeight: '100vh', padding: '80px 0 60px' }}>

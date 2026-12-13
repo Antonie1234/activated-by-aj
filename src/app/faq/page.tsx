@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Where are sessions held?',
-    a: "Sessions run across Sydney, NSW, at a location that suits you — local courts, parks, beaches and outdoor spaces. Just let me know your area when booking and we'll find something convenient.",
+    a: "Sessions run across Johannesburg, Gauteng, at a location that suits you — local courts, parks and outdoor spaces. Just let me know your area when booking and we'll find something convenient.",
   },
   {
     q: 'How do I book a session?',
@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: 'Do you offer fitness and conditioning programs?',
-    a: 'Yes, I offer custom fitness and diet programs from $100 as a one-off, as well as monthly coaching packages tailored to your specific goals.',
+    a: 'Yes, I offer custom one-off fitness and diet programs, as well as monthly coaching packages tailored to your specific goals.',
   },
   {
     q: 'What level do I need to be to train with you?',

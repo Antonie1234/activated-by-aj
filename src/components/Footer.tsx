@@ -78,7 +78,7 @@ export default function Footer() {
               Get In Touch
             </h3>
             <div className="flex flex-col gap-3">
-              <p className="text-gray-400 text-sm">Sydney, NSW, Australia</p>
+              <p className="text-gray-400 text-sm">Johannesburg, Gauteng, South Africa</p>
               <a
                 href="mailto:activatedbookingsbyaj@gmail.com"
                 className="text-gray-400 text-sm hover:text-white transition-colors break-all"
