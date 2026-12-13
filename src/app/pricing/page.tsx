@@ -5,13 +5,13 @@ import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
 
 export const metadata: Metadata = {
-  title: 'Coaching Prices – Activated by AJ, Johannesburg',
+  title: 'Online Coaching Prices – Activated by AJ',
   description:
-    'Private and group lesson rates for padel, tennis, pickleball and beach tennis in Johannesburg. No lock-in contracts.',
+    'Online coaching rates for padel, tennis, pickleball and beach tennis across South Africa. No lock-in contracts.',
   alternates: { canonical: '/pricing' },
   openGraph: {
-    title: 'Coaching Prices – Activated by AJ, Johannesburg',
-    description: 'Private and group lesson rates for padel, tennis, pickleball and beach tennis in Johannesburg. No lock-in contracts.',
+    title: 'Online Coaching Prices – Activated by AJ',
+    description: 'Online coaching rates for padel, tennis, pickleball and beach tennis across South Africa. No lock-in contracts.',
     url: '/pricing',
   },
 };
@@ -49,7 +49,7 @@ export default function Pricing() {
             PRICING
           </h1>
           <p className="text-gray-400 text-lg max-w-xl mx-auto leading-relaxed">
-            No lock-in contracts. Sessions available across all sports. Contact us for current rates.
+            No lock-in contracts. Online coaching across all sports. Contact us for current rates.
           </p>
         </div>
       </section>
@@ -64,10 +64,10 @@ export default function Pricing() {
               Rates
             </p>
             <h2 className="text-3xl font-black text-white mb-3" style={{ letterSpacing: '-0.02em' }}>
-              PRIVATE LESSON RATES
+              ONLINE SESSION RATES
             </h2>
             <p className="text-gray-400 text-sm">
-              Applies across Tennis, Padel, Pickleball and Beach Sports.
+              Live video sessions. Applies across Tennis, Padel, Pickleball and Beach Sports.
             </p>
           </div>
 

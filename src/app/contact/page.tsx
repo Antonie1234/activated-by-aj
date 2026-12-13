@@ -132,7 +132,7 @@ export default function Contact() {
             LET&apos;S <span className="gold-text">ACTIVATE</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-xl leading-relaxed">
-            Ready to get moving? Coaching sessions run across Johannesburg, Gauteng. Reach out via the form below or email and AJ will get back to you as soon as possible.
+            Ready to get moving? Coaching runs online, anywhere in South Africa. Reach out via the form below or email and AJ will get back to you as soon as possible.
           </p>
         </div>
       </section>

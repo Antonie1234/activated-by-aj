@@ -125,7 +125,7 @@ const services = [
     photo: '',
     logoUrl: 'https://reflectmotion.com/logo.png',
     title: 'AI Performance Tech',
-    description: 'Powered by Reflect Motion — the AI movement analysis platform built for serious athletes and coaches. Real-time technique scoring, rep tracking, and performance insights delivered instantly. AJ is Head of Performance at Reflect Motion.',
+    description: 'Powered by Reflect Motion — the AI movement analysis platform built for serious athletes and coaches. Measures your movement from video, tracks reps and turns it into clear performance insights. AJ is a co-founder of Reflect Motion.',
     href: 'https://www.reflectmotion.com',
     external: true,
   },
@@ -222,7 +222,7 @@ export default async function Home() {
           </p>
 
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-gray-300 mb-8">
-            Padel, Tennis &amp; Pickleball Coaching &middot; Johannesburg, South Africa
+            Online Coaching &amp; Training Plans &middot; South Africa
           </p>
 
           <div className="flex justify-center">
@@ -615,7 +615,7 @@ export default async function Home() {
 
                 {/* Description */}
                 <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                  Reflect Motion is the AI movement analysis platform built for serious athletes and coaches. Real-time technique scoring, rep tracking, and performance insights delivered instantly. AJ is Head of Performance at Reflect Motion.
+                  Reflect Motion is the AI movement analysis platform built for serious athletes and coaches. Measures your movement from video, tracks reps and turns it into clear performance insights. AJ is a co-founder of Reflect Motion.
                 </p>
 
                 {/* Full-width CTA button */}

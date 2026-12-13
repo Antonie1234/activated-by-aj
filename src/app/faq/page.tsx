@@ -12,20 +12,20 @@ const faqs = [
     a: 'I coach tennis, padel, pickleball, beach tennis, and general fitness and conditioning. Sessions are available for all levels, from complete beginners to competitive players.',
   },
   {
-    q: 'Where are sessions held?',
-    a: "Sessions run across Johannesburg, Gauteng, at a location that suits you — local courts, parks and outdoor spaces. Just let me know your area when booking and we'll find something convenient.",
+    q: 'Where does coaching happen?',
+    a: "Coaching is online, anywhere in South Africa. You film your sessions on your phone, send the clips, and get video analysis, a training plan and live video calls. All you need is a phone and somewhere to play.",
   },
   {
     q: 'How do I book a session?',
     a: "Simply fill in the contact form on the Let's Activate page or send an email. I'll get back to you within 24 hours to confirm a time.",
   },
   {
-    q: 'Do you offer group sessions?',
-    a: 'Yes, I offer both private one-on-one sessions and small group sessions for 2, 3 and 4 players. Check the Pricing page for full details.',
+    q: 'Can I train with friends?',
+    a: 'Yes. Online sessions work one-on-one or for small groups of 2, 3 or 4 players on the same video call. Check the Pricing page for details.',
   },
   {
     q: 'What is the difference between termly and pay-as-you-go pricing?',
-    a: 'Termly pricing means you commit to a full school term of sessions at a slightly reduced rate. Pay-as-you-go means you book and pay per session with no commitment required.',
+    a: 'Termly pricing means you commit to a full school term of online coaching at a slightly reduced rate. Pay-as-you-go means you book and pay per session with no commitment required.',
   },
   {
     q: 'Do you offer fitness and conditioning programs?',
@@ -40,8 +40,8 @@ const faqs = [
     a: 'Please give at least 24 hours notice to cancel or reschedule a session. Late cancellations may be charged at the full session rate.',
   },
   {
-    q: 'What should I bring to a session?',
-    a: 'Comfortable sports clothing, a water bottle, and your racquet if you have one. Equipment can be provided if needed, just let me know when booking.',
+    q: 'What do I need?',
+    a: 'A phone to film yourself, a court or space to play, and your racquet. For live video calls, a stable internet connection and a spot where your phone can see you move.',
   },
 ];
 

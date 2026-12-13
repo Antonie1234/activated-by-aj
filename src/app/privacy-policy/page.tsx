@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
 
           {/* Intro */}
           <p className="text-gray-300 leading-relaxed mb-10">
-            Activated by AJ (&ldquo;Activated&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a racquet sport coaching, lifestyle, and digital services brand based in Johannesburg, Gauteng, South Africa. We are committed to protecting your personal information and handling it responsibly in accordance with the <em>Protection of Personal Information Act 4 of 2013</em> (POPIA).
+            Activated by AJ (&ldquo;Activated&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a racquet sport coaching, lifestyle, and digital services brand operating online in South Africa. We are committed to protecting your personal information and handling it responsibly in accordance with the <em>Protection of Personal Information Act 4 of 2013</em> (POPIA).
           </p>
           <div style={{ width: '36px', height: '2px', background: '#C8A951', marginBottom: '40px' }} />
 
@@ -154,7 +154,7 @@ export default function PrivacyPolicy() {
             <p>
               <strong className="text-white">Activated by AJ</strong><br />
               Information Officer: AJ Nortje<br />
-              Johannesburg, Gauteng, South Africa<br />
+              South Africa (online)<br />
               Email:{' '}
               <a
                 href="mailto:activatedbookingsbyaj@gmail.com"

@@ -7,13 +7,13 @@ import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
 
 export const metadata: Metadata = {
-  title: 'Padel, Tennis & Pickleball Coaching Johannesburg',
+  title: 'Online Padel, Tennis & Pickleball Coaching, South Africa',
   description:
-    'Private and group coaching in padel, tennis, pickleball, beach tennis and fitness. All levels, from beginner to competitive.',
+    'Online coaching in padel, tennis, pickleball, beach tennis and fitness across South Africa: video analysis, live video calls and training plans. All levels.',
   alternates: { canonical: '/services' },
   openGraph: {
-    title: 'Padel, Tennis & Pickleball Coaching Johannesburg',
-    description: 'Private and group coaching in padel, tennis, pickleball, beach tennis and fitness. All levels, from beginner to competitive.',
+    title: 'Online Padel, Tennis & Pickleball Coaching, South Africa',
+    description: 'Online coaching in padel, tennis, pickleball, beach tennis and fitness across South Africa: video analysis, live video calls and training plans. All levels.',
     url: '/services',
   },
 };
@@ -124,7 +124,7 @@ const services = [
       'Shot selection & placement',
       'Tactics & court positioning',
       'Beginner to competitive levels',
-      'Private & group sessions',
+      'Online video coaching & analysis',
     ],
     image: '/padel-court.jpg',
     imageAlt: 'Padel court and racket',
@@ -143,7 +143,7 @@ const services = [
       'Serving & dinking technique',
       'Court positioning & strategy',
       'Patient, clear instruction',
-      'Private & group sessions',
+      'Online video coaching & analysis',
     ],
     image: '/pickleball-court.jpg',
     imageAlt: 'Pickleball paddle and court',
@@ -156,9 +156,9 @@ const services = [
     title: 'Tennis Coaching',
     tagline: 'Master the court. Dominate the game.',
     description:
-      'One-on-one and group sessions for all ages and levels. Technique, footwork, match strategy and mental game, built around you.',
+      'Online coaching for all ages and levels. Technique, footwork, match strategy and mental game, built around you.',
     details: [
-      'Private & group sessions',
+      'Online video coaching & analysis',
       'All ages & skill levels',
       'Stroke technique & footwork',
       'Match strategy & mental game',
@@ -176,10 +176,10 @@ const services = [
     description:
       'High-energy beach tennis sessions combining athletic movement, racket technique and the raw energy of outdoor training.',
     details: [
-      'Outdoor beach court sessions',
+      'Video analysis of your beach sessions',
       'Movement & footwork on sand',
       'Technique & rally drills',
-      'Private & group sessions',
+      'Online video coaching & analysis',
       'All levels welcome',
     ],
     image: '/aj-beach-tennis.jpg',
@@ -195,7 +195,7 @@ const services = [
       'Personalised strength and conditioning built around your body and goals. Science-backed, progress-tracked, and built to last.',
     details: [
       'Custom strength & conditioning plans',
-      'One-on-one personal training',
+      'One-on-one online check-ins',
       'Body composition & performance goals',
       'Mobility & injury prevention',
       'Progress tracking & accountability',
@@ -215,7 +215,7 @@ const services = [
       'Outdoor functional training',
       'Agility, speed & coordination drills',
       'Beach volleyball & outdoor sport',
-      'Group sessions available',
+      'Follow-along session plans',
       'All fitness levels welcome',
     ],
     image: '/movement.jpg',

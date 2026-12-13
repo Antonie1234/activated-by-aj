@@ -78,7 +78,7 @@ export default function Footer() {
               Get In Touch
             </h3>
             <div className="flex flex-col gap-3">
-              <span className="text-gray-400 text-sm">Johannesburg, Gauteng, South Africa</span>
+              <span className="text-gray-400 text-sm">Online · South Africa</span>
               <a
                 href="https://wa.me/27713325218"
                 target="_blank"

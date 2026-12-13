@@ -10,19 +10,19 @@ const geist = Geist({
 });
 
 const SITE_URL = "https://activatedbyaj.co.za";
-const DEFAULT_TITLE = "Activated by AJ – Padel & Tennis Coach, Johannesburg";
+const DEFAULT_TITLE = "Activated by AJ – Online Padel & Tennis Coaching, South Africa";
 const DEFAULT_DESCRIPTION =
-  "Padel, tennis and pickleball coaching in Johannesburg with former ITF player AJ, plus padel venue development for investors.";
+  "Online padel, tennis and pickleball coaching across South Africa with former ITF player AJ: video analysis, training plans and remote programmes, plus padel venue development for investors.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   keywords: [
-    "padel coach Johannesburg",
-    "tennis coach Johannesburg",
-    "pickleball coach Johannesburg",
-    "beach tennis Johannesburg",
+    "online padel coaching South Africa",
+    "online tennis coaching South Africa",
+    "online pickleball coaching South Africa",
+    "tennis video analysis South Africa",
     "padel coaching",
     "padel venue development",
     "padel investment South Africa",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
         url: "/hero-poster.jpg",
         width: 1280,
         height: 720,
-        alt: "Activated by AJ – padel and tennis coaching in Johannesburg",
+        alt: "Activated by AJ – online padel and tennis coaching in South Africa",
       },
     ],
   },
@@ -62,20 +62,14 @@ export const metadata: Metadata = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "SportsActivityLocation",
+  "@type": "ProfessionalService",
   "name": "Activated by AJ",
   "description": DEFAULT_DESCRIPTION,
   "url": SITE_URL,
   "logo": `${SITE_URL}/logo.png`,
   "image": `${SITE_URL}/hero-poster.jpg`,
   "email": "activatedbookingsbyaj@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Johannesburg",
-    "addressRegion": "Gauteng",
-    "addressCountry": "ZA",
-  },
-  "areaServed": { "@type": "City", "name": "Johannesburg" },
+  "areaServed": { "@type": "Country", "name": "South Africa" },
   "sameAs": ["https://www.instagram.com/activatedbyaj_"],
 };
 

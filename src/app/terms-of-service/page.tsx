@@ -54,7 +54,7 @@ export default function TermsOfService() {
 
           {/* Intro */}
           <p className="text-gray-300 leading-relaxed mb-10">
-            These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the services offered by Activated (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a racquet sport coaching, lifestyle, and digital services brand based in Johannesburg, Gauteng, South Africa. By booking, engaging, or using our services, you (&ldquo;you&rdquo;, &ldquo;the Client&rdquo;) agree to be bound by these Terms. Please read them carefully.
+            These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the services offered by Activated (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), a racquet sport coaching, lifestyle, and digital services brand operating online in South Africa. By booking, engaging, or using our services, you (&ldquo;you&rdquo;, &ldquo;the Client&rdquo;) agree to be bound by these Terms. Please read them carefully.
           </p>
           <div style={{ width: '36px', height: '2px', background: '#C8A951', marginBottom: '40px' }} />
 
@@ -62,7 +62,7 @@ export default function TermsOfService() {
             <p>Activated provides the following services:</p>
             <ul className="list-disc list-inside space-y-1 pl-2">
               <li><strong className="text-white">Coaching Services:</strong> personal and group coaching sessions in tennis, padel, pickleball, beach sports, fitness and conditioning, and related racquet sports.</li>
-              <li><strong className="text-white">Programs and Plans:</strong> custom training programs, conditioning plans, and nutrition guidance delivered digitally or in-person.</li>
+              <li><strong className="text-white">Programs and Plans:</strong> custom training programs, conditioning plans, and nutrition guidance delivered digitally.</li>
               <li><strong className="text-white">Digital Services:</strong> custom website design and development for small businesses, personal brands, and startups.</li>
             </ul>
             <p>All services are subject to availability and may be updated at any time with reasonable notice.</p>
@@ -70,7 +70,7 @@ export default function TermsOfService() {
 
           <Section heading="2. Bookings and Scheduling">
             <p>Coaching sessions and programs must be booked in advance through our contact form, email, or direct communication with AJ. Bookings are confirmed only once we have provided written confirmation.</p>
-            <p>Session times, locations, and formats are agreed upon at the time of booking. We reserve the right to reschedule a session in exceptional circumstances (such as illness or force majeure) and will provide as much notice as possible.</p>
+            <p>Session times and formats are agreed upon at the time of booking. We reserve the right to reschedule a session in exceptional circumstances (such as illness or force majeure) and will provide as much notice as possible.</p>
             <p>For digital services projects, a written agreement or scope of work document will be provided before commencement. Work begins only after the Client has confirmed and signed off on the agreed scope.</p>
           </Section>
 
@@ -126,7 +126,7 @@ export default function TermsOfService() {
           </Section>
 
           <Section heading="11. Governing Law and Jurisdiction">
-            <p>These Terms are governed by the laws of the Republic of South Africa. Any disputes arising under or in connection with these Terms will be subject to the jurisdiction of the courts of South Africa, Gauteng.</p>
+            <p>These Terms are governed by the laws of the Republic of South Africa. Any disputes arising under or in connection with these Terms will be subject to the jurisdiction of the courts of South Africa.</p>
           </Section>
 
           <Section heading="12. Changes to These Terms">
@@ -137,7 +137,7 @@ export default function TermsOfService() {
             <p>For any questions about these Terms, please contact us at:</p>
             <p>
               <strong className="text-white">Activated</strong><br />
-              Johannesburg, Gauteng, South Africa<br />
+              South Africa (online)<br />
               Email:{' '}
               <a
                 href="mailto:activatedbookingsbyaj@gmail.com"

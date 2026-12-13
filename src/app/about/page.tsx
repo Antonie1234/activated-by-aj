@@ -7,11 +7,11 @@ import LogoWatermark from '@/components/LogoWatermark';
 export const metadata: Metadata = {
   title: 'About AJ – Former ITF Player & Coach',
   description:
-    'Former ITF top-800 player and Junior Davis Cup representative, coaching across South Africa, Thailand and the US, now based in Johannesburg.',
+    'Former ITF top-800 player and Junior Davis Cup representative, coaching across South Africa, Thailand and the US, now coaching online across South Africa.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About AJ – Former ITF Player & Coach',
-    description: 'Former ITF top-800 player and Junior Davis Cup representative, coaching across South Africa, Thailand and the US, now based in Johannesburg.',
+    description: 'Former ITF top-800 player and Junior Davis Cup representative, coaching across South Africa, Thailand and the US, now coaching online across South Africa.',
     url: '/about',
   },
 };
