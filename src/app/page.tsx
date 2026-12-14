@@ -147,7 +147,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="tban rv">
             <img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" />
-            <div className="tvid" aria-hidden="true"><video autoPlay muted loop playsInline preload="metadata" poster="/redesign/tennis-poster.jpg"><source src="/redesign/tennis.mp4" type="video/mp4" /></video><span className="cap">On court · Serve</span></div>
+            <div className="tvid"><video autoPlay muted loop playsInline preload="metadata" poster="/redesign/tennis-motion-poster.jpg" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
             <div className="tban-in">
               <span className="cap">Former ITF player · Video review · <b>Online</b></span>
               <h2>Tennis<br />coaching</h2>
@@ -157,6 +157,7 @@ export default async function Home() {
             <div className="copy rv">
               <p className="lead">Send me your tennis video. I&apos;ll tell you exactly what to fix, and how.</p>
               <p>No fluff. I watch your game, pick the one or two things that&apos;ll make the biggest difference, and give you drills to fix them. Technique only, all online.</p>
+              <p className="rm-note">Movement tracking in the clip by Reflect Motion: measurements alongside a coach&apos;s eye. I&apos;m a co-founder of Reflect Motion.</p>
             </div>
             <ol className="tsteps rv">
               <li><strong>Film it</strong><span>A few minutes of you playing, on your phone.</span></li>
@@ -183,6 +184,9 @@ export default async function Home() {
         <div className="phone">
           <div className="scr vid"><video autoPlay muted loop playsInline poster="/redesign/site-m-poster.jpg"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
         </div>
+        <span className="chip chip1"><b>01</b> Mobile first</span>
+        <span className="chip chip2"><b>02</b> Fast to load</span>
+        <span className="chip chip3"><b>03</b> Enquiries in</span>
         <span className="mock-cap cap">Live build · <b>this site</b></span>
       </div>
             <div className="copy rv">
