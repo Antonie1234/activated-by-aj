@@ -48,7 +48,7 @@ export default async function Home() {
         <div className="media">
           {/* Hero video slot: swap this photo for AJ's own padel clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/hero.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video> */}
-          <video className="court hv" autoPlay muted loop playsInline poster="/redesign/hero-poster.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video>
+          <video className="court hv" autoPlay muted loop playsInline preload="auto" poster="/redesign/hero-poster.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video>
         </div>
         <div className="shade" />
         <div className="streaks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>

@@ -292,3 +292,4 @@
 .cx .btn.ghost{background:transparent;border:1px solid #ffffff40;color:var(--ink)}
 .cx .reviews .head{align-items:flex-end}
 .cx .phone3d,.cx .tvid{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}.cx .phone3d video,.cx .tvid video,.cx .hero video{transform:translateZ(0)}
+.cx .hero video.hv{object-position:60% 50%}
