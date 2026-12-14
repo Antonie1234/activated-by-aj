@@ -352,3 +352,11 @@
 .cx .hero video.hv{object-position:50% 50%}
 .cx .hero{background:#070d16}.cx .hero .shade{bottom:auto;height:min(133vw,72svh);background:linear-gradient(180deg,#070d1699 0%,#070d1600 22%,#070d1600 60%,#070d16 100%)}
 }
+/* No play/pause overlay anywhere: videos ignore taps and hovers (Safari shows its own control on hover) */
+.cx video{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cx video::-webkit-media-controls-panel,.cx video::-webkit-media-controls-play-button,.cx video::-webkit-media-controls-enclosure{display:none!important;-webkit-appearance:none}
+/* Dec 15: smaller headline so AJ and the writing both show */
+.cx .hero h1{font-size:clamp(58px,10.5vw,150px)}
+.cx .hero .in{max-width:1240px}
+.cx .hero p.intro{max-width:470px}
+@media(min-width:641px){.cx .hero .shade{background:linear-gradient(180deg,#070d1688 0%,#070d1610 28%,#070d1680 74%,#070d16 100%),linear-gradient(90deg,#070d16d9 0%,#070d1680 38%,#070d1600 58%)}}

@@ -4,6 +4,7 @@ import "./globals.css";
 import "./home.css";
 import ConditionalSiteChrome from "@/components/ConditionalSiteChrome";
 import { Analytics } from "@vercel/analytics/next";
+import AutoplayVideos from "@/components/AutoplayVideos";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -91,6 +92,7 @@ export default function RootLayout({
         />
         <ConditionalSiteChrome>{children}</ConditionalSiteChrome>
         <Analytics />
+        <AutoplayVideos />
       </body>
     </html>
   );

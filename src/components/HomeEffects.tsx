@@ -53,6 +53,10 @@ export default function HomeEffects() {
       v.setAttribute('muted', '');
       v.playsInline = true;
       v.removeAttribute('controls');
+      v.setAttribute('disablepictureinpicture', '');
+      v.setAttribute('disableremoteplayback', '');
+      v.setAttribute('x-webkit-airplay', 'deny');
+      v.controls = false;
       if (v.paused) v.play().catch(() => {});
     };
     const seen = new IntersectionObserver(
