@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import HomeEffects from '@/components/HomeEffects';
+import HomeGallery from '@/components/HomeGallery';
 import ReflectMotionLogo from '@/components/ReflectMotionLogo';
 import { readTestimonials } from '@/lib/testimonials';
 
@@ -17,12 +18,6 @@ const SHOW_REFLECT_MOTION = false;
 export const dynamic = 'force-dynamic';
 
 
-const REEL = [
-  { src: '/redesign/g1.jpg', alt: 'AJ hitting a backhand dink' },
-  { src: '/redesign/g2.jpg', alt: 'AJ stretching for a forehand volley' },
-  { src: '/redesign/g3.jpg', alt: 'AJ ready at the kitchen line' },
-  { src: '/redesign/g5.jpg', alt: 'AJ hitting a forehand at the net' },
-];
 
 const FACTS = [
   ['Tennis background', 'ITF ranked'],
@@ -105,7 +100,7 @@ export default async function Home() {
         <div className="bgmedia" aria-hidden="true">
           {/* Pickleball video slot: swap for AJ's clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/pickleball.jpg"><source src="/redesign/pickleball.mp4" type="video/mp4" /></video> */}
-          <video autoPlay muted loop playsInline poster="/redesign/pickleball-poster.jpg"><source src="/redesign/pickleball.mp4" type="video/mp4" /></video>
+          <img src="/redesign/pickleball-bg.jpg" alt="" />
         </div>
         <div className="wrap">
           <div className="head rv">
@@ -154,25 +149,26 @@ export default async function Home() {
             <span className="cap">Small business · Clubs · Coaches · <b>Live fast</b></span>
           </div>
           <div className="grid">
-            <div className="mock rv" role="img" aria-label="Laptop and phone showing an Activated-style website">
-              <img className="wm" src="/redesign/mark-lg.png" alt="" />
-              <div className="laptop">
-                <div className="scr">
-                  <div className="m-nav"><i /><span /><span /><span /><b /></div>
-                  <div className="m-hero"><div className="m-h">Your<br />business<br />online</div><div className="m-btn" /></div>
-                  <div className="m-cards"><div /><div /><div /></div>
-                </div>
-                <div className="base" />
-              </div>
-              <div className="phone">
-                <div className="scr">
-                  <div className="m-nav sm"><i /><b /></div>
-                  <div className="m-h sm">Book<br />today</div>
-                  <div className="m-btn" />
-                  <div className="m-line" /><div className="m-line s" />
-                </div>
-              </div>
-            </div>
+            <div className="mock rv" role="img" aria-label="Laptop and phone showing a sample small-business website">
+        <img className="wm" src="/redesign/mark-lg.png" alt="" />
+        <div className="laptop">
+          <div className="scr gen">
+            <div className="g-nav"><i /><span /><span /><span /><b>Book now</b></div>
+            <div className="g-hero"><div><div className="g-h">Your business,<br />online.</div><div className="g-p" /><div className="g-p s" /><div className="g-btn">Get a quote</div></div><div className="g-img" /></div>
+            <div className="g-cards"><div /><div /><div /></div>
+          </div>
+          <div className="base" />
+        </div>
+        <div className="phone">
+          <div className="scr gen">
+            <div className="g-nav sm"><i /><b /></div>
+            <div className="g-img sm" />
+            <div className="g-h sm">Book<br />today</div>
+            <div className="g-btn sm">Call us</div>
+          </div>
+        </div>
+        <span className="mock-cap cap">Sample layout</span>
+      </div>
             <div className="copy rv">
               <p className="lead">A simple site that gets you found and gets you enquiries.</p>
               <p>I build fast, clean websites for South African small businesses. Trades, coaches, clinics, sports clubs. You tell me what you do, I&apos;ll get it live and looking sharp.</p>
@@ -186,27 +182,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="band reel" id="reel">
-        <div className="wrap">
-          <div className="head rv">
-            <h2>On court</h2>
-            <span className="cap">From the archive · <b>More coming</b></span>
-          </div>
-        </div>
-        <div className="strip rv" id="strip" tabIndex={0}>
-          {REEL.map((r) => (
-            <figure key={r.src} className="fr">
-              <i className="c1" />
-              <i className="c2" />
-              <img src={r.src} alt={r.alt} loading="lazy" />
-            </figure>
-          ))}
-        </div>
-        <div className="wrap sbtns">
-          <button type="button" id="sprev" aria-label="Previous photo">←</button>
-          <button type="button" id="snext" aria-label="Next photo">→</button>
-        </div>
-      </section>
+      <HomeGallery />
 
       {reviews.length > 0 && (
         <section className="band reviews" id="reviews">

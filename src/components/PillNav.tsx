@@ -8,7 +8,7 @@ const LINKS = [
   { section: 'padel', label: 'Padel' },
   { section: 'pickleball', label: 'Pickleball' },
   { section: 'web', label: 'Web design', page: '/web-design' },
-  { section: 'reel', label: 'On court' },
+  { section: 'gallery', label: 'Gallery' },
   { section: 'reviews', label: 'Reviews', page: '/testimonials' },
 ];
 
