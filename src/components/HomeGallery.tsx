@@ -59,9 +59,16 @@ export default function HomeGallery() {
 
   return (
     <section className="band gal" id="gallery">
+      <img className="gwm gwm-1" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
+      <img className="gwm gwm-2" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
+      <span className="gword" aria-hidden="true">ACTIVATED</span>
       <div className="wrap">
-        <div className="head rv in">
+        <div className="ghead rv in">
+          <span className="cap">On court · Behind the scenes · <b>The tribe</b></span>
           <h2>Gallery</h2>
+          <p className="gsub">Moments from the court. Tennis, padel, pickleball and beach.</p>
+        </div>
+        <div className="gbar">
           <div className="tabs" role="tablist" aria-label="Gallery filter">
             {cats.map((c) => (
               <button key={c} type="button" role="tab" aria-selected={c === cat} onClick={() => setCat(c)}>
@@ -69,15 +76,17 @@ export default function HomeGallery() {
               </button>
             ))}
           </div>
+          <span className="cap gcount">{shown.length} {shown.length === 1 ? 'shot' : 'shots'}</span>
         </div>
         <div className="ggrid" ref={grid}>
-          {shown.map((i) => (
-            <figure key={i.src} className="gi">
+          {shown.map((i, n) => (
+            <figure key={i.src} className={i.video ? 'gi v' : 'gi'}>
               {i.video ? (
                 <video muted loop playsInline preload="none" poster={poster(i.src)} src={i.src} />
               ) : (
                 <img src={i.src} alt={`${LABEL[i.cat]} photo`} loading="lazy" />
               )}
+              <span className="gnum" aria-hidden="true">{String(n + 1).padStart(2, '0')}/{String(shown.length).padStart(2, '0')}</span>
               <figcaption className="cap">{LABEL[i.cat]}</figcaption>
             </figure>
           ))}

@@ -51,11 +51,17 @@ export default async function Home() {
           <img className="court drift" src="/redesign/hero.jpg" alt="AJ on court with a mountain backdrop" />
         </div>
         <div className="shade" />
+        <div className="streaks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+        <div className="hud" aria-hidden="true">
+          <span className="hud-tl">AJ / Activated<br />Coach · Player · Builder</span>
+          <span className="hud-tr">Sports [04]<br />Countries coached [05]<br /><b>Status · Online worldwide</b></span>
+          <i className="x x1">+</i><i className="x x2">+</i>
+        </div>
         <div className="in">
           <span className="cap rv">Tennis · Padel · Pickleball · Web design · <b>Online worldwide</b></span>
           <h1 className="rv">Get<br />Activated</h1>
           <div className="row rv">
-            <p className="intro">Hey guys. I&apos;m AJ. Coach, player, and builder. I help players get better, help clubs get padel right, and help small businesses get online. All online, all across the world.</p>
+            <p className="intro">Hey guys, I&apos;m AJ. Your vibe activates your tribe. I help players get better, help clubs and owners get padel right, and help small businesses get online. All online, all across the world.</p>
             <a className="btn" href="#padel">See what we do</a>
           </div>
         </div>
@@ -66,6 +72,8 @@ export default async function Home() {
           <div className="b3d-t rv">
             <span className="cap">Who&apos;s behind it</span>
             <h3>Coach first.<br /><span>Builder second.</span></h3>
+            <p className="b3d-p">Former ITF-ranked player. Over a decade coaching tennis, padel, pickleball and beach tennis across five countries. Now I build the brands, venues and websites around the game.</p>
+            <a className="b3d-a" href="/about">Meet AJ</a>
           </div>
           <div className="tilt rv">
             {FACTS.map(([k, v]) => (
@@ -79,18 +87,19 @@ export default async function Home() {
         <div className="wrap">
           <div className="head rv">
             <h2>Padel</h2>
-            <span className="cap">Venues · Brand · <b>We don&apos;t build</b></span>
+            <span className="cap">Players · Clubs · Venues · <b>Worldwide</b></span>
           </div>
           <div className="grid">
             <Frame><figure className="ph2"><img src="/redesign/padel.jpg" alt="Padel rally on an outdoor court" loading="lazy" /></figure></Frame>
             <div className="copy rv">
-              <p className="lead">Okay, so basically: we don&apos;t build. We originate, connect, and brand.</p>
-              <p>If you&apos;ve got land, a club, or a few tired tennis courts and you&apos;re thinking padel, start with a conversation. I&apos;ll help you work out if it makes sense, what a good venue needs, and how to build a community that actually shows up.</p>
+              <p className="lead">Okay, so basically: padel is the sport everyone wants to try. We help it land properly.</p>
+              <p>Wherever you are in the world, we work with you online. Players who want to get better fast. Clubs with a few tired tennis courts. Owners with land and a big idea. We don&apos;t build. We originate, connect, and brand.</p>
               <ul className="pts">
-                <li><span>Venue basics: courts, layout, flow, the stuff that&apos;s easy to get wrong.</span></li>
-                <li><span>Connecting the right people to get a project moving.</span></li>
-                <li><span>Brand and launch: name, look, socials, opening events.</span></li>
+                <li><span><b>Players.</b> Online padel coaching: video review of your game, shot selection, court positioning and match tactics.</span></li>
+                <li><span><b>Clubs and venues.</b> Venue basics: courts, layout, flow, and the stuff that&apos;s easy to get wrong.</span></li>
+                <li><span><b>Owners and investors.</b> Connecting the right people, then brand and launch: name, look, socials, opening events.</span></li>
               </ul>
+              <a className="more" href="/investor-pathway">Thinking of investing in padel? See the investor pathway</a>
             </div>
           </div>
         </div>
