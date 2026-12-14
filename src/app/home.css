@@ -194,3 +194,27 @@
 .cx .g-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;flex:1}
 .cx .g-cards div{background:#fff;border-radius:6px;box-shadow:0 2px 8px #0001}
 .cx .mock-cap{position:absolute;left:0;bottom:0}
+
+.cx .b3d{padding:clamp(40px,6vw,72px) max(5vw,16px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#070d16,#0b1626);overflow:hidden}
+.cx .b3d-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.cx .b3d h3{font-size:clamp(34px,4.4vw,60px);margin-top:10px}
+.cx .b3d h3 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.cx .tilt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:900px}
+.cx .tc{position:relative;padding:18px 16px 20px;background:linear-gradient(160deg,#13263d,#0a1626);border:1px solid #ffffff1a;border-top:2px solid var(--gold);border-radius:6px;transform:rotateY(-14deg) rotateX(8deg);transform-origin:left center;box-shadow:14px 18px 30px #0009,inset 0 1px 0 #ffffff14;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.cx .tc:nth-child(2){transform:rotateY(-10deg) rotateX(8deg) translateZ(10px)}
+.cx .tc:nth-child(3){transform:rotateY(-6deg) rotateX(8deg) translateZ(20px)}
+.cx .tc:nth-child(4){transform:rotateY(-2deg) rotateX(8deg) translateZ(30px)}
+.cx .tc:hover{transform:rotateY(0) rotateX(0) translateY(-6px);box-shadow:0 24px 40px #000a}
+.cx .tc strong{display:block;margin-top:10px;font:800 clamp(26px,3vw,40px)/1 var(--hd);text-transform:uppercase}
+@media(max-width:900px){.cx .b3d-in{grid-template-columns:minmax(0,1fr)}.cx .tilt{grid-template-columns:repeat(2,minmax(0,1fr))}.cx .tc,.cx .tc:nth-child(n){transform:rotateX(10deg)}}
+.cx .cbg{position:absolute;inset:0}
+.cx .cbg video{width:100%;height:100%;object-fit:cover;display:block}
+.cx .cbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070d16f0 0%,#070d16d0 50%,#070d1699 100%)}
+.cx .wm-close{right:-8%;top:50%;transform:translateY(-50%);width:min(95vw,1100px)!important;opacity:.16!important;filter:drop-shadow(0 30px 60px #000)}
+.cx .scr.vid{padding:0;display:block;background:#000}
+.cx .scr.vid video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cx .phone .scr.vid{border-radius:16px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.cx .tc,.cx .tc:nth-child(n){transform:none;transition:none}}
+.cx .hero h1{margin-left:-.045em}
+.cx .close .wrap{position:relative}
+

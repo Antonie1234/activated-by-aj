@@ -21,8 +21,8 @@ export const dynamic = 'force-dynamic';
 
 const FACTS = [
   ['Tennis background', 'ITF ranked'],
-  ['South Africa ranking', 'Top 50 national'],
-  ['Countries coached in', '5'],
+  ['South Africa', 'Top 50'],
+  ['Countries coached', '5'],
   ['Sports I coach', '4'],
 ];
 
@@ -61,15 +61,15 @@ export default async function Home() {
         </div>
       </header>
 
-      <section className="band who">
-        <div className="wrap">
-          <div className="rv">
+      <section className="b3d">
+        <div className="b3d-in">
+          <div className="b3d-t rv">
             <span className="cap">Who&apos;s behind it</span>
-            <h2>Coach first.<br />Builder second.</h2>
+            <h3>Coach first.<br /><span>Builder second.</span></h3>
           </div>
-          <div className="facts rv">
+          <div className="tilt rv">
             {FACTS.map(([k, v]) => (
-              <div key={k}><span className="cap">{k}</span><strong>{v}</strong></div>
+              <div key={k} className="tc"><span className="cap">{k}</span><strong>{v}</strong></div>
             ))}
           </div>
         </div>
@@ -149,25 +149,16 @@ export default async function Home() {
             <span className="cap">Small business · Clubs · Coaches · <b>Live fast</b></span>
           </div>
           <div className="grid">
-            <div className="mock rv" role="img" aria-label="Laptop and phone showing a sample small-business website">
+            <div className="mock rv" role="img" aria-label="Laptop and phone playing a scroll-through of the Activated site">
         <img className="wm" src="/redesign/mark-lg.png" alt="" />
         <div className="laptop">
-          <div className="scr gen">
-            <div className="g-nav"><i /><span /><span /><span /><b>Book now</b></div>
-            <div className="g-hero"><div><div className="g-h">Your business,<br />online.</div><div className="g-p" /><div className="g-p s" /><div className="g-btn">Get a quote</div></div><div className="g-img" /></div>
-            <div className="g-cards"><div /><div /><div /></div>
-          </div>
+          <div className="scr vid"><video autoPlay muted loop playsInline poster="/redesign/site-poster.jpg"><source src="/redesign/site.mp4" type="video/mp4" /></video></div>
           <div className="base" />
         </div>
         <div className="phone">
-          <div className="scr gen">
-            <div className="g-nav sm"><i /><b /></div>
-            <div className="g-img sm" />
-            <div className="g-h sm">Book<br />today</div>
-            <div className="g-btn sm">Call us</div>
-          </div>
+          <div className="scr vid"><video autoPlay muted loop playsInline poster="/redesign/site-m-poster.jpg"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
         </div>
-        <span className="mock-cap cap">Sample layout</span>
+        <span className="mock-cap cap">Live build · <b>this site</b></span>
       </div>
             <div className="copy rv">
               <p className="lead">A simple site that gets you found and gets you enquiries.</p>
@@ -225,6 +216,9 @@ export default async function Home() {
       )}
 
       <section className="band close" id="talk">
+        <div className="cbg" aria-hidden="true">
+          <video autoPlay muted loop playsInline poster="/redesign/reel-poster.jpg"><source src="/redesign/reel.mp4" type="video/mp4" /></video>
+        </div>
         <img className="wm wm-close" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
         <div className="wrap">
           <span className="cap rv">Tennis · Padel · Pickleball · Web design</span>
