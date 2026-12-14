@@ -360,3 +360,39 @@
 .cx .hero .in{max-width:1240px}
 .cx .hero p.intro{max-width:470px}
 @media(min-width:641px){.cx .hero .shade{background:linear-gradient(180deg,#070d1688 0%,#070d1610 28%,#070d1680 74%,#070d16 100%),linear-gradient(90deg,#070d16d9 0%,#070d1680 38%,#070d1600 58%)}}
+/* Dec 15b: fuller sections, more 3D and movement */
+.cx .b3d-in{align-items:center}
+.cx .b3d-r{display:flex;flex-direction:column;gap:clamp(22px,3vw,36px);min-width:0}
+.cx .vibe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);perspective:1200px}
+.cx .vb{margin:0;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid #ffffff1f;box-shadow:20px 30px 60px #000b,0 0 0 1px #C8A95126;transform-style:preserve-3d;animation:cx-bob 7s ease-in-out infinite}
+.cx .vb img,.cx .vb video{width:100%;height:100%;object-fit:cover;display:block}
+.cx .vb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#070d16d9)}
+.cx .vb figcaption{position:absolute;z-index:1;left:12px;bottom:12px;color:var(--ink)!important;font-size:11px!important}
+.cx .vb1{transform:rotateY(14deg) translateY(18px)}
+.cx .vb2{transform:translateZ(40px) translateY(-14px);border-color:#C8A95180;animation-delay:-2.3s}
+.cx .vb3{transform:rotateY(-14deg) translateY(26px);animation-delay:-4.6s}
+@keyframes cx-bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.cx .reelv-in{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) auto}
+.cx .fan{position:relative;height:clamp(300px,30vw,440px);perspective:1200px}
+.cx .fan img{position:absolute;width:62%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:6px solid #f1f6fb;box-shadow:20px 30px 50px #000c;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cx .fan .f1{left:0;top:8%;transform:rotate(-9deg);animation:cx-bob 8s ease-in-out infinite}
+.cx .fan .f2{left:20%;top:0;transform:rotate(3deg);z-index:2;animation:cx-bob 8s ease-in-out -2.6s infinite}
+.cx .fan .f3{left:38%;top:12%;transform:rotate(11deg);z-index:1;animation:cx-bob 8s ease-in-out -5.2s infinite}
+.cx .fan:hover .f1{transform:rotate(-14deg) translateX(-18px)}.cx .fan:hover .f3{transform:rotate(16deg) translateX(18px)}
+@media(max-width:900px){.cx .reelv-in{grid-template-columns:minmax(0,1fr)}.cx .fan{height:min(92vw,420px);max-width:460px;width:100%;margin:0 auto}.cx .phone3d{margin:0 auto}}
+@media(max-width:560px){.cx .vibe{gap:8px}.cx .vb figcaption{left:8px;bottom:8px;font-size:9px!important}}
+/* Pickleball: caption under the heading, off AJ's face */
+.cx #pickleball .head{flex-direction:column;align-items:flex-start;gap:12px}
+@media(min-width:821px){.cx #pickleball .head h2{max-width:58%}}
+/* Live ticker */
+.cx .ticker{overflow:hidden;border-block:1px solid #C8A95140;background:linear-gradient(90deg,#0a1626,#0D1B2A,#0a1626);padding:16px 0;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:3;margin:-14px 0}
+.cx .ticker-in{display:flex;width:max-content;animation:cx-tick-x 38s linear infinite}
+.cx .ticker span{font:800 clamp(18px,2.4vw,30px)/1 var(--hd);text-transform:uppercase;letter-spacing:.04em;color:var(--ink);white-space:nowrap;padding-right:28px}
+.cx .ticker i{font-style:normal;color:var(--gold);margin:0 18px}
+@keyframes cx-tick-x{to{transform:translateX(-50%)}}
+/* 3D reveals */
+.cx-js .cx .rv{transform:perspective(1000px) translateY(40px) rotateX(10deg);transform-origin:50% 100%}
+.cx-js .cx .rv.in{transform:none}
+[data-tilt]{will-change:transform}
+@media(prefers-reduced-motion:reduce){.cx .vb,.cx .fan img,.cx .ticker-in{animation:none}}
+@media(max-width:560px){.cx .fan img{width:56%}.cx .fan .f1{left:4%}.cx .fan .f2{left:22%}.cx .fan .f3{left:40%}}

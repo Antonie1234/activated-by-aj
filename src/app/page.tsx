@@ -67,6 +67,8 @@ export default async function Home() {
         </div>
       </header>
 
+      <div className="ticker" aria-hidden="true"><div className="ticker-in">{Array.from({ length: 2 }).map((_, k) => (<span key={k}>Tennis <i>✦</i> Padel <i>✦</i> Pickleball <i>✦</i> Beach tennis <i>✦</i> Web design <i>✦</i> Online worldwide <i>✦</i> Your vibe activates your tribe <i>✦</i> </span>))}</div></div>
+
       <section className="b3d">
         <div className="b3d-in">
           <div className="b3d-t rv">
@@ -80,10 +82,17 @@ export default async function Home() {
             </ul>
             <a className="b3d-a" href="/about">Meet AJ</a>
           </div>
+          <div className="b3d-r">
+          <div className="vibe rv" aria-hidden="true">
+            <figure className="vb vb1" data-tilt><img src="/redesign/vibe-pickle.jpg" alt="" loading="lazy" /><figcaption className="cap">Pickleball</figcaption></figure>
+            <figure className="vb vb2" data-tilt><video autoPlay muted loop playsInline preload="auto" poster="/redesign/vibe-tennis-poster.jpg"><source src="/redesign/vibe-tennis.mp4" type="video/mp4" /></video><figcaption className="cap">Tennis</figcaption></figure>
+            <figure className="vb vb3" data-tilt><img src="/redesign/vibe-beach.jpg" alt="" loading="lazy" /><figcaption className="cap">Beach tennis</figcaption></figure>
+          </div>
           <div className="tilt rv">
             {FACTS.map(([k, v]) => (
               <div key={k} className="tc"><span className="cap">{k}</span><strong>{v}</strong></div>
             ))}
+          </div>
           </div>
         </div>
       </section>
@@ -96,6 +105,11 @@ export default async function Home() {
             <h3>Watch me<br /><span>work.</span></h3>
             <p>Sunset sessions, real rallies, the whole crew out on court. This is what a week of pickleball looks like.</p>
             <a className="b3d-a" href="https://www.instagram.com/activatedbyaj_/">More on Instagram @activatedbyaj_</a>
+          </div>
+          <div className="fan rv" aria-hidden="true">
+            <img className="f1" src="/redesign/fan-1.jpg" alt="" loading="lazy" data-tilt />
+            <img className="f2" src="/redesign/fan-2.jpg" alt="" loading="lazy" data-tilt />
+            <img className="f3" src="/redesign/fan-3.jpg" alt="" loading="lazy" data-tilt />
           </div>
           <div className="phone3d rv">
             <video autoPlay muted loop playsInline preload="auto" poster="/redesign/aj-reel-poster.jpg"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>

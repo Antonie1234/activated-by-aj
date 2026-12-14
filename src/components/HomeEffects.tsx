@@ -57,7 +57,7 @@ export default function HomeEffects() {
       v.setAttribute('disableremoteplayback', '');
       v.setAttribute('x-webkit-airplay', 'deny');
       v.controls = false;
-      if (v.paused) v.play().catch(() => {});
+      if (v.paused) v.play().then(() => v.classList.remove('ap-blocked')).catch(() => v.classList.add('ap-blocked'));
     };
     const seen = new IntersectionObserver(
       (es) => es.forEach((e) => {
@@ -78,6 +78,19 @@ export default function HomeEffects() {
     window.addEventListener('touchstart', wake, { passive: true, once: true });
     window.addEventListener('click', wake, { once: true });
 
+    // Cursor-follow 3D tilt on photo tiles and cards (desktop only).
+    const tiltEls = Array.from(document.querySelectorAll('.cx [data-tilt], .cx .tc, .cx .gi')) as HTMLElement[];
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const onMove = (e: PointerEvent) => {
+      const el = e.currentTarget as HTMLElement;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(800px) rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg) scale(1.03)`;
+    };
+    const onLeave = (e: PointerEvent) => { (e.currentTarget as HTMLElement).style.transform = ''; };
+    if (fine && !reduce) tiltEls.forEach((el) => { el.addEventListener('pointermove', onMove); el.addEventListener('pointerleave', onLeave); });
+
     // Web design mock: tilts flat as it scrolls into view.
     const mock = document.querySelector('.cx .mock') as HTMLElement | null;
     let raf = 0;
@@ -93,6 +106,7 @@ export default function HomeEffects() {
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      tiltEls.forEach((el) => { el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave); });
       window.removeEventListener('touchstart', wake);
       window.removeEventListener('click', wake);
       seen.disconnect();

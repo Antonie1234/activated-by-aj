@@ -508,3 +508,4 @@ html,body{overflow-x:clip}
 /* Site videos: no play/pause overlay on hover or tap (admin videos with controls keep theirs) */
 video:not([controls]){pointer-events:none;-webkit-touch-callout:none}
 video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-media-controls-start-playback-button,video:not([controls])::-webkit-media-controls-overlay-play-button,video:not([controls])::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
+video.ap-blocked{opacity:0!important}
