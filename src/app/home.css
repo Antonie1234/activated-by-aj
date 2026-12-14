@@ -276,3 +276,18 @@
 .cx .hud>span{padding:12px 18px}
 .cx .hud>.hud-tl::before{top:0;left:0;border-right:0;border-bottom:0}
 .cx .hud>.hud-tr::before{top:0;right:0;border-left:0;border-bottom:0}
+/* AJ reel band under Coach first */
+.cx .reelv{position:relative;overflow:hidden;padding:clamp(56px,8vw,110px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.cx .reelv-bg{position:absolute;inset:-40px;background:url(/redesign/aj-reel-blur.jpg) center/cover;opacity:.35}
+.cx .reelv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070d16 10%,#070d16b3 55%,#070d1666),linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:auto,64px 64px,64px 64px;pointer-events:none}
+.cx .reelv-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,90px);align-items:center}
+.cx .reelv h3{font-size:clamp(52px,8vw,120px);margin-top:12px}
+.cx .reelv h3 span{color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.cx .reelv-t p{margin:16px 0 0;color:#c4d1dd;max-width:40ch;font-size:17px}
+.cx .phone3d{width:clamp(220px,24vw,320px);aspect-ratio:9/16;border-radius:34px;padding:10px;background:linear-gradient(160deg,#1b2f4a,#08111d);border:1px solid #ffffff26;box-shadow:30px 40px 80px #000d,inset 0 1px 0 #ffffff1f,0 0 0 1px #C8A95140;transform:perspective(1100px) rotateY(-16deg) rotateX(6deg);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cx .phone3d:hover{transform:perspective(1100px) rotateY(0) rotateX(0)}
+.cx .phone3d video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#000}
+@media(max-width:820px){.cx .reelv-in{grid-template-columns:minmax(0,1fr)}.cx .phone3d{margin:0 auto;width:min(72vw,300px);transform:perspective(1100px) rotateY(-8deg)}}
+.cx .rv-btns{display:flex;flex-wrap:wrap;gap:10px}
+.cx .btn.ghost{background:transparent;border:1px solid #ffffff40;color:var(--ink)}
+.cx .reviews .head{align-items:flex-end}

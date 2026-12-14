@@ -37,7 +37,7 @@ function Frame({ children, className = '' }: { children: React.ReactNode; classN
 }
 
 export default async function Home() {
-  const reviews = (await readTestimonials()).slice(0, 3);
+  const reviews = (await readTestimonials()).filter((t) => t.quote.length < 420).slice(0, 6);
 
   return (
     <div className="cx">
@@ -79,6 +79,21 @@ export default async function Home() {
             {FACTS.map(([k, v]) => (
               <div key={k} className="tc"><span className="cap">{k}</span><strong>{v}</strong></div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="reelv" aria-label="AJ on court">
+        <div className="reelv-bg" aria-hidden="true" />
+        <div className="reelv-in">
+          <div className="reelv-t rv">
+            <span className="cap">On court · Under lights · <b>Pickleball</b></span>
+            <h3>Watch me<br /><span>work.</span></h3>
+            <p>Sunset sessions, real rallies, no filters on the effort. This is what a week on court looks like.</p>
+            <a className="b3d-a" href="https://www.instagram.com/activatedbyaj_/">More on Instagram @activatedbyaj_</a>
+          </div>
+          <div className="phone3d rv">
+            <video autoPlay muted loop playsInline preload="metadata" poster="/redesign/aj-reel-poster.jpg"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
           </div>
         </div>
       </section>
@@ -189,8 +204,14 @@ export default async function Home() {
         <section className="band reviews" id="reviews">
           <div className="wrap">
             <div className="head rv">
-              <h2>What players say</h2>
-              <Link className="cap" href="/testimonials"><b>Read all reviews</b></Link>
+              <div>
+                <span className="cap">Testimonials · <b>5 stars</b></span>
+                <h2 style={{ marginTop: 12 }}>What players say</h2>
+              </div>
+              <div className="rv-btns">
+                <Link className="btn" href="/reviews">Leave a review</Link>
+                <Link className="btn ghost" href="/testimonials">Read all reviews</Link>
+              </div>
             </div>
             <div className="rgrid">
               {reviews.map((t) => (
