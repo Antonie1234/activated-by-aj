@@ -61,7 +61,7 @@ export default async function Home() {
           <span className="cap rv">Tennis · Padel · Pickleball · Web design · <b>Online worldwide</b></span>
           <h1 className="rv">Get<br />Activated</h1>
           <div className="row rv">
-            <p className="intro">Hey guys, I&apos;m AJ. Your vibe activates your tribe. I help players get better, help clubs and owners get padel right, and help small businesses get online. All online, all across the world.</p>
+            <p className="intro">Hey guys, I&apos;m AJ. I&apos;ve coached on courts in five countries. Now it&apos;s all online, wherever you are. Players, clubs and small businesses: send me what you&apos;ve got and let&apos;s get it moving.<span className="tag">Your vibe activates your tribe.</span></p>
             <a className="btn" href="#padel">See what we do</a>
           </div>
         </div>
@@ -72,7 +72,12 @@ export default async function Home() {
           <div className="b3d-t rv">
             <span className="cap">Who&apos;s behind it</span>
             <h3>Coach first.<br /><span>Builder second.</span></h3>
-            <p className="b3d-p">Former ITF-ranked player. Over a decade coaching tennis, padel, pickleball and beach tennis across five countries. Now I build the brands, venues and websites around the game.</p>
+            <p className="b3d-p">I grew up chasing ITF points. Then I spent over a decade on court, coaching tennis, padel, pickleball and beach tennis across five countries. Everything I build now, from brands to venues to websites, starts with what the court taught me.</p>
+            <ul className="b3d-l">
+              <li><b>01</b> Read the game</li>
+              <li><b>02</b> Keep it simple</li>
+              <li><b>03</b> Make people better</li>
+            </ul>
             <a className="b3d-a" href="/about">Meet AJ</a>
           </div>
           <div className="tilt rv">

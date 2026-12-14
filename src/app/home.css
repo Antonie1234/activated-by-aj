@@ -307,3 +307,7 @@
 @media(max-width:520px){.cx .chip{font-size:9px;padding:7px 8px}.cx .chip1{left:2%}}
 .cx .rm-note{font-size:13px!important;color:var(--mute)!important;border-left:2px solid var(--gold);padding-left:12px;margin-top:18px}
 @media(max-width:820px){.cx .tvid{display:block;top:14px;right:12px;height:58%;transform:none}.cx .tvid:hover{transform:none}.cx .tban-in{max-width:64%}.cx .tvid .cap{display:none}}
+.cx .hero p.intro .tag{display:block;margin-top:12px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cx .b3d-l{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.cx .b3d-l li{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border:1px solid #ffffff26;border-radius:99px;padding:9px 12px;background:#0D1B2A99}
+.cx .b3d-l b{color:var(--gold);font-weight:500;margin-right:6px}
