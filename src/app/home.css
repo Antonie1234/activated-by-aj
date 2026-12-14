@@ -256,7 +256,7 @@
 .cx .gal .ghead .cap,.cx .gcount{font-family:var(--mono)!important}
 .cx .hud b{color:var(--gold);font-weight:500}
 /* Speed streaks: light trails across the hero */
-.cx .streaks{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.cx .streaks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .cx .streaks i{position:absolute;left:-40%;height:2px;width:38%;border-radius:2px;background:linear-gradient(90deg,transparent,#C8A951cc 60%,#fff);filter:blur(1px);opacity:0;animation:cx-streak 3.6s cubic-bezier(.5,0,.2,1) infinite}
 .cx .streaks i:nth-child(1){top:22%;animation-delay:.2s}
 .cx .streaks i:nth-child(2){top:38%;height:1px;animation-delay:1.4s;animation-duration:2.8s}
@@ -291,3 +291,4 @@
 .cx .rv-btns{display:flex;flex-wrap:wrap;gap:10px}
 .cx .btn.ghost{background:transparent;border:1px solid #ffffff40;color:var(--ink)}
 .cx .reviews .head{align-items:flex-end}
+.cx .phone3d,.cx .tvid{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}.cx .phone3d video,.cx .tvid video,.cx .hero video{transform:translateZ(0)}

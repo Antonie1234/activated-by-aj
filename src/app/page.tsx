@@ -89,11 +89,11 @@ export default async function Home() {
           <div className="reelv-t rv">
             <span className="cap">On court · Under lights · <b>Pickleball</b></span>
             <h3>Watch me<br /><span>work.</span></h3>
-            <p>Sunset sessions, real rallies, no filters on the effort. This is what a week on court looks like.</p>
+            <p>Sunset sessions, real rallies, the whole crew out on court. This is what a week of pickleball looks like.</p>
             <a className="b3d-a" href="https://www.instagram.com/activatedbyaj_/">More on Instagram @activatedbyaj_</a>
           </div>
           <div className="phone3d rv">
-            <video autoPlay muted loop playsInline preload="metadata" poster="/redesign/aj-reel-poster.jpg"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
+            <video autoPlay muted loop playsInline preload="auto" poster="/redesign/aj-reel-poster.jpg"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
           </div>
         </div>
       </section>
