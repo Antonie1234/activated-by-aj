@@ -61,7 +61,7 @@ export default async function Home() {
           <span className="cap rv">Tennis · Padel · Pickleball · Web design · <b>Online worldwide</b></span>
           <h1 className="rv">Get<br />Activated</h1>
           <div className="row rv">
-            <p className="intro">Hey guys, I&apos;m AJ. I&apos;ve coached on courts in five countries. Now it&apos;s all online, wherever you are. Players, clubs and small businesses: send me what you&apos;ve got and let&apos;s get it moving.<span className="tag">Your vibe activates your tribe.</span></p>
+            <p className="intro">Hey guys, I&apos;m AJ. Tennis kid turned coach. Five countries, over a decade on court, and now I&apos;ve taken it all online so we can work together wherever you are. Players, clubs and small businesses: show me where you&apos;re stuck. We&apos;ll get you moving. Let&apos;s do it now.<span className="tag">Your vibe activates your tribe.</span></p>
             <a className="btn" href="#padel">See what we do</a>
           </div>
         </div>
@@ -72,11 +72,11 @@ export default async function Home() {
           <div className="b3d-t rv">
             <span className="cap">Who&apos;s behind it</span>
             <h3>Coach first.<br /><span>Builder second.</span></h3>
-            <p className="b3d-p">I grew up chasing ITF points. Then I spent over a decade on court, coaching tennis, padel, pickleball and beach tennis across five countries. Everything I build now, from brands to venues to websites, starts with what the court taught me.</p>
+            <p className="b3d-p">Okay, so basically: I grew up chasing ITF points. Then I switched sides of the net and spent over a decade coaching tennis, padel, pickleball and beach tennis in five countries. All those hours taught me one thing: people get better fast when someone actually sees their game. That&apos;s how I build now too. Brands, venues, websites. Same coach&apos;s eye, different court.</p>
             <ul className="b3d-l">
               <li><b>01</b> Read the game</li>
               <li><b>02</b> Keep it simple</li>
-              <li><b>03</b> Make people better</li>
+              <li><b>03</b> Leave people better</li>
             </ul>
             <a className="b3d-a" href="/about">Meet AJ</a>
           </div>
