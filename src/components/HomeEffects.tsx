@@ -43,11 +43,36 @@ export default function HomeEffects() {
       if (sec) spy.observe(sec);
     });
 
-    // Background videos: make sure muted autoplay starts on mobile.
-    document.querySelectorAll<HTMLVideoElement>('.cx video').forEach((v) => {
+    // Every video autoplays, muted, with no play button. Play while on screen,
+    // retry once data arrives, and on the first touch (iPhone Low Power Mode
+    // blocks autoplay until the visitor touches the page).
+    const vids = Array.from(document.querySelectorAll('.cx video')) as HTMLVideoElement[];
+    const go = (v: HTMLVideoElement) => {
       v.muted = true;
-      v.play().catch(() => {});
+      v.defaultMuted = true;
+      v.setAttribute('muted', '');
+      v.playsInline = true;
+      v.removeAttribute('controls');
+      if (v.paused) v.play().catch(() => {});
+    };
+    const seen = new IntersectionObserver(
+      (es) => es.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) go(v); else v.pause();
+      }),
+      { rootMargin: '200px' },
+    );
+    vids.forEach((v) => {
+      go(v);
+      v.addEventListener('loadeddata', () => go(v), { once: true });
+      seen.observe(v);
     });
+    const wake = () => vids.forEach((v) => {
+      const r = v.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < window.innerHeight + 200) go(v);
+    });
+    window.addEventListener('touchstart', wake, { passive: true, once: true });
+    window.addEventListener('click', wake, { once: true });
 
     // Web design mock: tilts flat as it scrolls into view.
     const mock = document.querySelector('.cx .mock') as HTMLElement | null;
@@ -64,6 +89,9 @@ export default function HomeEffects() {
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('touchstart', wake);
+      window.removeEventListener('click', wake);
+      seen.disconnect();
       if (raf) cancelAnimationFrame(raf);
       reveal?.disconnect();
       spy.disconnect();

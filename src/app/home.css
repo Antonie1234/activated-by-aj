@@ -334,3 +334,21 @@
 @media(max-width:1100px){.cx .chip1{left:3%;transform:translateZ(40px) rotateY(8deg)}.cx .chip2{right:3%;transform:translateZ(30px) rotateY(-6deg)}.cx .chip3{left:5%;transform:translateZ(50px) rotateY(8deg)}}
 .cx .ggrid{grid-auto-flow:row}
 @media(max-width:820px){.cx .gi:nth-child(6n+1){grid-column:auto;grid-row:auto}.cx .gi:nth-child(5n+1){grid-column:span 2}}
+
+/* Dec 15: autoplay everywhere, no play buttons */
+.cx video::-webkit-media-controls,.cx video::-webkit-media-controls-start-playback-button,.cx video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+.cx .gi.v figcaption::before{content:none}
+/* Pickleball photo: face, paddle and ball in frame on every screen */
+.cx #pickleball .bgmedia img{object-position:45% 18%}
+@media(min-width:821px){.cx #pickleball .bgmedia img{object-position:44% 15%}}
+@media(max-width:820px){
+.cx #pickleball .bgmedia{position:relative;inset:auto;aspect-ratio:4/3;margin:calc(-1 * clamp(72px,10vw,140px)) calc(-1 * max(5vw,16px)) 28px}
+.cx #pickleball .bgmedia::after{background:linear-gradient(180deg,#070d1600 55%,#070d16 100%)}
+}
+/* Hero on phones: AJ's clip up top, words underneath */
+@media(max-width:640px){
+.cx .hero{height:auto;min-height:100svh;padding-top:calc(min(133vw,72svh) - 110px)}
+.cx .hero .media{bottom:auto;height:min(133vw,72svh)}
+.cx .hero video.hv{object-position:50% 50%}
+.cx .hero{background:#070d16}.cx .hero .shade{bottom:auto;height:min(133vw,72svh);background:linear-gradient(180deg,#070d1699 0%,#070d1600 22%,#070d1600 60%,#070d16 100%)}
+}

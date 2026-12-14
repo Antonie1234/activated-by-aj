@@ -94,7 +94,7 @@ export default function HomeGallery() {
           {shown.map((i, n) => (
             <figure key={i.src} className={i.video ? 'gi v' : 'gi'}>
               {i.video ? (
-                <video muted loop playsInline preload="none" poster={poster(i.src)} src={i.src} />
+                <video autoPlay muted loop playsInline preload="metadata" poster={poster(i.src)} src={i.src} />
               ) : (
                 <img src={i.src} alt={`${LABEL[i.cat]} photo`} loading="lazy" />
               )}

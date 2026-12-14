@@ -48,7 +48,7 @@ export default async function Home() {
         <div className="media">
           {/* Hero video slot: swap this photo for AJ's own padel clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/hero.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video> */}
-          <video className="court hv" autoPlay muted loop playsInline preload="auto" poster="/redesign/hero-poster.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video>
+          <video className="court hv" autoPlay muted loop playsInline preload="auto" poster="/redesign/hero-poster.jpg"><source media="(max-width: 640px)" src="/redesign/hero-m.mp4" type="video/mp4" /><source src="/redesign/hero.mp4" type="video/mp4" /></video>
         </div>
         <div className="shade" />
         <div className="streaks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
@@ -61,7 +61,7 @@ export default async function Home() {
           <span className="cap rv">Tennis · Padel · Pickleball · Web design · <b>Online worldwide</b></span>
           <h1 className="rv">Get<br />Activated</h1>
           <div className="row rv">
-            <p className="intro">Hey guys, I&apos;m AJ. Tennis kid turned coach. Five countries, over a decade on court, and now I&apos;ve taken it all online so we can work together wherever you are. Players, clubs and small businesses: show me where you&apos;re stuck. We&apos;ll get you moving. Let&apos;s do it now.<span className="tag">Your vibe activates your tribe.</span></p>
+            <p className="intro">Hey guys, I&apos;m AJ. Former ITF-ranked player, Junior Davis Cup for South Africa, and over ten years coaching tennis, padel, pickleball and beach tennis in five countries. Now it&apos;s all online. Players, clubs and small businesses: send me your game or your idea. Let&apos;s do it now.<span className="tag">Your vibe activates your tribe.</span></p>
             <a className="btn" href="#padel">See what we do</a>
           </div>
         </div>
@@ -70,9 +70,9 @@ export default async function Home() {
       <section className="b3d">
         <div className="b3d-in">
           <div className="b3d-t rv">
-            <span className="cap">Who&apos;s behind it</span>
-            <h3>Coach first.<br /><span>Builder second.</span></h3>
-            <p className="b3d-p">Okay, so basically: I grew up chasing ITF points. Then I switched sides of the net and spent over a decade coaching tennis, padel, pickleball and beach tennis in five countries. All those hours taught me one thing: people get better fast when someone actually sees their game. That&apos;s how I build now too. Brands, venues, websites. Same coach&apos;s eye, different court.</p>
+            <span className="cap">Meet AJ · Coach · Player · <b>Builder</b></span>
+            <h3>Your vibe<br /><span>activates your tribe.</span></h3>
+            <p className="b3d-p">Okay, so basically: I grew up on the South African junior circuit. National top 50, Junior Davis Cup, then chasing ITF points to a world ranking inside the top 800. Then I switched sides of the net. Over a decade coaching tennis, padel, pickleball and beach tennis in South Africa, Thailand, the US and beyond. Here&apos;s what all those hours taught me: energy is contagious. Bring the right vibe and the whole group lifts. That&apos;s Activated, on court and online.</p>
             <ul className="b3d-l">
               <li><b>01</b> Read the game</li>
               <li><b>02</b> Keep it simple</li>
@@ -152,7 +152,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="tban rv">
             <img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" />
-            <div className="tvid"><video autoPlay muted loop playsInline preload="metadata" poster="/redesign/tennis-motion-poster.jpg" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
+            <div className="tvid"><video autoPlay muted loop playsInline preload="auto" poster="/redesign/tennis-motion-poster.jpg" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
             <div className="tban-in">
               <span className="cap">Former ITF player · Video review · <b>Online</b></span>
               <h2>Tennis<br />coaching</h2>
