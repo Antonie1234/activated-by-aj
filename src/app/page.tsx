@@ -48,13 +48,13 @@ export default async function Home() {
         <div className="media">
           {/* Hero video slot: swap this photo for AJ's own padel clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/hero.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video> */}
-          <img className="court drift" src="/redesign/hero.jpg" alt="AJ on court with a mountain backdrop" />
+          <video className="court hv" autoPlay muted loop playsInline poster="/redesign/hero-poster.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video>
         </div>
         <div className="shade" />
         <div className="streaks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
         <div className="hud" aria-hidden="true">
           <span className="hud-tl">AJ / Activated<br />Coach · Player · Builder</span>
-          <span className="hud-tr">Sports [04]<br />Countries coached [05]<br /><b>Status · Online worldwide</b></span>
+          <span className="hud-tr"><b>Status · Online worldwide</b></span>
           <i className="x x1">+</i><i className="x x2">+</i>
         </div>
         <div className="in">
@@ -132,6 +132,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="tban rv">
             <img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" />
+            <div className="tvid" aria-hidden="true"><video autoPlay muted loop playsInline preload="metadata" poster="/redesign/tennis-poster.jpg"><source src="/redesign/tennis.mp4" type="video/mp4" /></video><span className="cap">On court · Serve</span></div>
             <div className="tban-in">
               <span className="cap">Former ITF player · Video review · <b>Online</b></span>
               <h2>Tennis<br />coaching</h2>
