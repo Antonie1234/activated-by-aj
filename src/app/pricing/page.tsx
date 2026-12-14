@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     'Online coaching rates for padel, tennis, pickleball and beach tennis, wherever you are. No lock-in contracts.',
   alternates: { canonical: '/pricing' },
   openGraph: {
+    images: [{ url: '/og-activated.png', width: 1200, height: 630, alt: 'Activated: tennis, padel, pickleball and web design, online worldwide' }],
     title: 'Online Coaching Prices – Activated by AJ',
     description: 'Online coaching rates for padel, tennis, pickleball and beach tennis, wherever you are. No lock-in contracts.',
     url: '/pricing',

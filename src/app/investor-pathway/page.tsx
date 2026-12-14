@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     'We find the site, build the concept, connect investors and brand the venue. Confidential enquiries welcome.',
   alternates: { canonical: '/investor-pathway' },
   openGraph: {
+    images: [{ url: '/og-activated.png', width: 1200, height: 630, alt: 'Activated: tennis, padel, pickleball and web design, online worldwide' }],
     title: 'Invest in a Padel Venue – Activated by AJ',
     description: 'We find the site, build the concept, connect investors and brand the venue. Confidential enquiries welcome.',
     url: '/investor-pathway',

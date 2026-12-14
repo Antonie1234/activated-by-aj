@@ -49,7 +49,22 @@ export default function HomeEffects() {
       v.play().catch(() => {});
     });
 
+    // Web design mock: tilts flat as it scrolls into view.
+    const mock = document.querySelector('.cx .mock') as HTMLElement | null;
+    let raf = 0;
+    const tilt = () => {
+      raf = 0;
+      if (!mock) return;
+      const r = mock.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.75)));
+      mock.style.setProperty('--t', t.toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tilt); };
+    if (mock && !reduce) { tilt(); window.addEventListener('scroll', onScroll, { passive: true }); }
+
     return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
       reveal?.disconnect();
       spy.disconnect();
       document.documentElement.classList.remove('cx-js');

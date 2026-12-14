@@ -31,6 +31,15 @@ function toItems(o: Order): Item[] {
 export default function HomeGallery() {
   const [items, setItems] = useState<Item[]>([]);
   const [cat, setCat] = useState('all');
+  const [more, setMore] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 820px)');
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const grid = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -55,7 +64,10 @@ export default function HomeGallery() {
   }, [items, cat]);
 
   const cats = ['all', ...Object.keys(LABEL).filter((c) => items.some((i) => i.cat === c))];
-  const shown = cat === 'all' ? items : items.filter((i) => i.cat === cat);
+  const all = cat === 'all' ? items : items.filter((i) => i.cat === cat);
+  // Fills whole rows: 3 columns on wide screens, 2 on phones and tablets.
+  const FIRST = narrow ? 11 : 12;
+  const shown = more ? all : all.slice(0, FIRST);
 
   return (
     <section className="band gal" id="gallery">
@@ -71,12 +83,12 @@ export default function HomeGallery() {
         <div className="gbar">
           <div className="tabs" role="tablist" aria-label="Gallery filter">
             {cats.map((c) => (
-              <button key={c} type="button" role="tab" aria-selected={c === cat} onClick={() => setCat(c)}>
+              <button key={c} type="button" role="tab" aria-selected={c === cat} onClick={() => { setCat(c); setMore(false); }}>
                 {c === 'all' ? 'All' : LABEL[c]}
               </button>
             ))}
           </div>
-          <span className="cap gcount">{shown.length} {shown.length === 1 ? 'shot' : 'shots'}</span>
+          <span className="cap gcount">{all.length} {all.length === 1 ? 'shot' : 'shots'}</span>
         </div>
         <div className="ggrid" ref={grid}>
           {shown.map((i, n) => (
@@ -86,11 +98,18 @@ export default function HomeGallery() {
               ) : (
                 <img src={i.src} alt={`${LABEL[i.cat]} photo`} loading="lazy" />
               )}
-              <span className="gnum" aria-hidden="true">{String(n + 1).padStart(2, '0')}/{String(shown.length).padStart(2, '0')}</span>
+              <span className="gnum" aria-hidden="true">{String(n + 1).padStart(2, '0')}/{String(all.length).padStart(2, '0')}</span>
               <figcaption className="cap">{LABEL[i.cat]}</figcaption>
             </figure>
           ))}
         </div>
+        {all.length > FIRST && (
+          <div className="gmore">
+            <button type="button" className="btn ghost" onClick={() => setMore((m) => !m)} aria-expanded={more}>
+              {more ? 'Show fewer' : `Show all ${all.length}`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

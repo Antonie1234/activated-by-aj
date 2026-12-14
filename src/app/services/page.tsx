@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     'Online coaching in padel, tennis, pickleball, beach tennis and fitness, wherever you are: video analysis, live video calls and training plans. All levels.',
   alternates: { canonical: '/services' },
   openGraph: {
+    images: [{ url: '/og-activated.png', width: 1200, height: 630, alt: 'Activated: tennis, padel, pickleball and web design, online worldwide' }],
     title: 'Online Padel, Tennis & Pickleball Coaching',
     description: 'Online coaching in padel, tennis, pickleball, beach tennis and fitness, wherever you are: video analysis, live video calls and training plans. All levels.',
     url: '/services',

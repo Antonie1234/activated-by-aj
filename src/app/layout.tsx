@@ -44,26 +44,19 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
+    images: [{ url: '/og-activated.png', width: 1200, height: 630, alt: 'Activated: tennis, padel, pickleball and web design, online worldwide' }],
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
     siteName: "Activated by AJ",
     locale: "en",
     type: "website",
-    images: [
-      {
-        url: "/hero-poster.jpg",
-        width: 1280,
-        height: 720,
-        alt: "Activated by AJ – online padel and tennis coaching",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: ["/hero-poster.jpg"],
+    images: ['/og-activated.png'],
   },
 };
 
@@ -74,7 +67,7 @@ const structuredData = {
   "description": DEFAULT_DESCRIPTION,
   "url": SITE_URL,
   "logo": `${SITE_URL}/logo.png`,
-  "image": `${SITE_URL}/hero-poster.jpg`,
+  "image": `${SITE_URL}/og-activated.png`,
   "email": "activatedbookingsbyaj@gmail.com",
   "areaServed": "Worldwide",
   "sameAs": ["https://www.instagram.com/activatedbyaj_"],
@@ -88,7 +81,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preload" href="/hero-poster.jpg" as="image" fetchPriority="high" />
       </head>
       <body className={`${geist.variable} ${display.variable} antialiased`}>
         <script

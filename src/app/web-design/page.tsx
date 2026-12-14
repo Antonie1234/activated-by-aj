@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     'Premium custom websites built for small businesses, personal brands and startups. Starter, Professional and Premium packages available.',
   alternates: { canonical: '/web-design' },
   openGraph: {
+    images: [{ url: '/og-activated.png', width: 1200, height: 630, alt: 'Activated: tennis, padel, pickleball and web design, online worldwide' }],
     title: 'Web Design Services – Activated by AJ',
     description: 'Premium custom websites built for small businesses, personal brands and startups. Starter, Professional and Premium packages available.',
     url: '/web-design',

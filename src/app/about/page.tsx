@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     'Former ITF top-800 player and Junior Davis Cup representative, coaching across South Africa, Thailand and the US, now coaching online worldwide.',
   alternates: { canonical: '/about' },
   openGraph: {
+    images: [{ url: '/og-activated.png', width: 1200, height: 630, alt: 'Activated: tennis, padel, pickleball and web design, online worldwide' }],
     title: 'About AJ – Former ITF Player & Coach',
     description: 'Former ITF top-800 player and Junior Davis Cup representative, coaching across South Africa, Thailand and the US, now coaching online worldwide.',
     url: '/about',
