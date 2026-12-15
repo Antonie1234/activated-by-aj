@@ -17,7 +17,7 @@ export default function AutoplayVideos() {
       }).catch(() => {
         v.classList.add('ap-blocked');
         const host = v.parentElement;
-        const poster = v.getAttribute('poster');
+        const poster = v.getAttribute('poster') || v.dataset.poster;
         if (host && poster && !host.style.backgroundImage) {
           host.style.backgroundImage = `url(${poster})`;
           host.style.backgroundSize = 'cover';
@@ -25,7 +25,14 @@ export default function AutoplayVideos() {
         }
       });
     };
+    // Below-the-fold videos carry data-poster so their stills don't compete
+    // with the front video; the still is attached once the video is near.
+    const wakePoster = (v: HTMLVideoElement) => {
+      const dp = v.dataset.poster;
+      if (dp && !v.getAttribute('poster')) v.setAttribute('poster', dp);
+    };
     const go = (v: HTMLVideoElement) => {
+      wakePoster(v);
       v.muted = true;
       v.defaultMuted = true;
       v.setAttribute('muted', '');

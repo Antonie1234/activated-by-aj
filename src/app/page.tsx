@@ -50,7 +50,7 @@ export default async function Home() {
           {/* Hero video slot: swap this photo for AJ's own padel clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/hero.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video> */}
           <picture><source media="(max-width: 640px)" srcSet="/redesign/hero-m-poster.webp" /><img className="court hp" src="/redesign/hero-poster.webp" alt="" fetchPriority="high" decoding="async" /></picture>
-          <video className="court hv" autoPlay muted loop playsInline preload="auto"><source media="(max-width: 640px)" src="/redesign/hero-m-v3.mp4" type="video/mp4" /><source src="/redesign/hero-v3.mp4" type="video/mp4" /></video>
+          <video className="court hv" autoPlay muted loop playsInline preload="auto"><source media="(max-width: 640px)" src="/redesign/hero-m-v4.mp4" type="video/mp4" /><source src="/redesign/hero-v4.mp4" type="video/mp4" /></video>
         </div>
         <div className="shade" />
         <div className="streaks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
@@ -86,9 +86,9 @@ export default async function Home() {
           </div>
           <div className="b3d-r">
           <div className="vibe rv" aria-hidden="true">
-            <figure className="vb vb1" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-pickle-poster.webp"><source src="/redesign/vibe-pickle.mp4" type="video/mp4" /></video><figcaption className="cap">Pickleball</figcaption></figure>
-            <figure className="vb vb2" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-tennis2-poster.webp"><source src="/redesign/vibe-tennis2.mp4" type="video/mp4" /></video><figcaption className="cap">Tennis</figcaption></figure>
-            <figure className="vb vb3" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-beach-poster.webp"><source src="/redesign/vibe-beach.mp4" type="video/mp4" /></video><figcaption className="cap">Beach tennis</figcaption></figure>
+            <figure className="vb vb1" data-tilt><video muted loop playsInline preload="none" data-poster="/redesign/vibe-pickle-poster.webp"><source src="/redesign/vibe-pickle.mp4" type="video/mp4" /></video><figcaption className="cap">Pickleball</figcaption></figure>
+            <figure className="vb vb2" data-tilt><video muted loop playsInline preload="none" data-poster="/redesign/vibe-tennis2-poster.webp"><source src="/redesign/vibe-tennis2.mp4" type="video/mp4" /></video><figcaption className="cap">Tennis</figcaption></figure>
+            <figure className="vb vb3" data-tilt><video muted loop playsInline preload="none" data-poster="/redesign/vibe-beach-poster.webp"><source src="/redesign/vibe-beach.mp4" type="video/mp4" /></video><figcaption className="cap">Beach tennis</figcaption></figure>
           </div>
           <div className="tilt rv">
             {FACTS.map(([k, v]) => (
@@ -114,7 +114,7 @@ export default async function Home() {
             <img className="f3" src="/redesign/fan-beach.webp" alt="" loading="lazy" data-tilt />
           </div>
           <div className="phone3d rv">
-            <video muted loop playsInline preload="none" poster="/redesign/aj-reel-poster.webp"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
+            <video muted loop playsInline preload="none" data-poster="/redesign/aj-reel-poster.webp"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
           </div>
         </div>
       </section>
@@ -168,7 +168,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="tban rv">
             <img src="/redesign/coaching.webp" alt="AJ serving on a grass court" loading="lazy" />
-            <div className="tvid"><video muted loop playsInline preload="none" poster="/redesign/tennis-motion-poster.webp" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
+            <div className="tvid"><video muted loop playsInline preload="none" data-poster="/redesign/tennis-motion-poster.webp" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
             <div className="tban-in">
               <span className="cap">Former ITF player · Video review · <b>Online</b></span>
               <h2>Tennis<br />coaching</h2>
@@ -199,11 +199,11 @@ export default async function Home() {
             <div className="mock rv" role="img" aria-label="Laptop and phone playing a scroll-through of the Activated site">
         <img className="wm" src="/redesign/mark-lg.webp" alt="" loading="lazy" />
         <div className="laptop">
-          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-poster.webp"><source src="/redesign/site.mp4" type="video/mp4" /></video></div>
+          <div className="scr vid"><video muted loop playsInline preload="none" data-poster="/redesign/site-poster.webp"><source src="/redesign/site.mp4" type="video/mp4" /></video></div>
           <div className="base" />
         </div>
         <div className="phone">
-          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-m-poster.webp"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
+          <div className="scr vid"><video muted loop playsInline preload="none" data-poster="/redesign/site-m-poster.webp"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
         </div>
         <span className="chip chip1"><b>01</b> Mobile first</span>
         <span className="chip chip2"><b>02</b> Fast to load</span>
@@ -273,7 +273,7 @@ export default async function Home() {
 
       <section className="band close" id="talk">
         <div className="cbg" aria-hidden="true">
-          <video muted loop playsInline preload="none" poster="/redesign/reel-poster.webp"><source src="/redesign/reel.mp4" type="video/mp4" /></video>
+          <video muted loop playsInline preload="none" data-poster="/redesign/reel-poster.webp"><source src="/redesign/reel.mp4" type="video/mp4" /></video>
         </div>
         <img className="wm wm-close" src="/redesign/mark-lg.webp" alt="" aria-hidden="true" loading="lazy" />
         <div className="wrap">
