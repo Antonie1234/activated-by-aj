@@ -91,6 +91,8 @@ const nextConfig: NextConfig = {
       { source: '/:path*.png',  headers: [staticCacheHeader] },
       { source: '/:path*.webp', headers: [staticCacheHeader] },
       { source: '/:path*.svg',  headers: [staticCacheHeader] },
+      // Videos keep stable names, so cache for a day and refresh in the background.
+      { source: '/:path*.mp4',  headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }] },
     ];
   },
 };

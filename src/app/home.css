@@ -267,7 +267,7 @@
 @keyframes cx-streak{0%{transform:translateX(0);opacity:0}15%{opacity:.9}70%{opacity:.6}100%{transform:translateX(380%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cx .streaks{display:none}}
 @media(max-width:520px){.cx .gnum{display:none}}
-.cx .hero video.hv{object-position:68% 55%}
+.cx .hero :is(video.hv,img.hp){object-position:68% 55%}
 .cx .tvid{position:absolute;z-index:2;right:clamp(16px,4vw,60px);top:50%;height:84%;aspect-ratio:9/16;transform:translateY(-50%) perspective(900px) rotateY(-14deg) rotateX(4deg);border-radius:18px;overflow:hidden;border:1px solid #ffffff26;border-top:2px solid var(--gold);box-shadow:24px 30px 60px #000c;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .cx .tvid:hover{transform:translateY(-50%) perspective(900px) rotateY(0) rotateX(0)}
 .cx .tvid video{width:100%;height:100%;object-fit:cover;display:block}
@@ -278,7 +278,7 @@
 .cx .hud>.hud-tr::before{top:0;right:0;border-left:0;border-bottom:0}
 /* AJ reel band under Coach first */
 .cx .reelv{position:relative;overflow:hidden;padding:clamp(56px,8vw,110px) max(5vw,16px);border-bottom:1px solid var(--line)}
-.cx .reelv-bg{position:absolute;inset:-40px;background:url(/redesign/aj-reel-blur.jpg) center/cover;opacity:.35}
+.cx .reelv-bg{position:absolute;inset:-40px;background:url(/redesign/aj-reel-blur.webp) center/cover;opacity:.35}
 .cx .reelv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070d16 10%,#070d16b3 55%,#070d1666),linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:auto,64px 64px,64px 64px;pointer-events:none}
 .cx .reelv-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,90px);align-items:center}
 .cx .reelv h3{font-size:clamp(52px,8vw,120px);margin-top:12px}
@@ -292,7 +292,7 @@
 .cx .btn.ghost{background:transparent;border:1px solid #ffffff40;color:var(--ink)}
 .cx .reviews .head{align-items:flex-end}
 .cx .phone3d,.cx .tvid{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}.cx .phone3d video,.cx .tvid video,.cx .hero video{transform:translateZ(0)}
-.cx .hero video.hv{object-position:60% 50%}
+.cx .hero :is(video.hv,img.hp){object-position:60% 50%}
 .cx .mock{perspective:1400px;transform-style:preserve-3d}
 .cx .mock .laptop{transform:rotateY(16deg) rotateX(8deg) translateZ(0);transform-style:preserve-3d;animation:cx-float 7s ease-in-out infinite;filter:drop-shadow(30px 40px 50px #000c)}
 .cx .mock .laptop .scr{box-shadow:0 0 0 1px #C8A95133,0 0 60px #C8A9511f}
@@ -349,7 +349,7 @@
 @media(max-width:640px){
 .cx .hero{height:auto;min-height:100svh;padding-top:calc(min(133vw,72svh) - 110px)}
 .cx .hero .media{bottom:auto;height:min(133vw,72svh)}
-.cx .hero video.hv{object-position:50% 50%}
+.cx .hero :is(video.hv,img.hp){object-position:50% 50%}
 .cx .hero{background:#070d16}.cx .hero .shade{bottom:auto;height:min(133vw,72svh);background:linear-gradient(180deg,#070d1699 0%,#070d1600 22%,#070d1600 60%,#070d16 100%)}
 }
 /* No play/pause overlay anywhere: videos ignore taps and hovers (Safari shows its own control on hover) */

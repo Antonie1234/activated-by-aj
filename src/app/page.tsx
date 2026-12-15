@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 // Flip to true only when AJ says so.
 const SHOW_REFLECT_MOTION = false;
 
-// Newly approved reviews show without a redeploy.
-export const dynamic = 'force-dynamic';
+// Pre-rendered for speed; refreshed every 5 minutes so newly approved reviews still show.
+export const revalidate = 300;
 
 
 
@@ -49,7 +49,8 @@ export default async function Home() {
         <div className="media">
           {/* Hero video slot: swap this photo for AJ's own padel clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/hero.jpg"><source src="/redesign/hero.mp4" type="video/mp4" /></video> */}
-          <video className="court hv" autoPlay muted loop playsInline preload="auto" poster="/redesign/hero-poster.jpg"><source media="(max-width: 640px)" src="/redesign/hero-m.mp4" type="video/mp4" /><source src="/redesign/hero.mp4" type="video/mp4" /></video>
+          <picture><source media="(max-width: 640px)" srcSet="/redesign/hero-m-poster.webp" /><img className="court hp" src="/redesign/hero-poster.webp" alt="" fetchPriority="high" decoding="async" /></picture>
+          <video className="court hv" autoPlay muted loop playsInline preload="auto"><source media="(max-width: 640px)" src="/redesign/hero-m-v3.mp4" type="video/mp4" /><source src="/redesign/hero-v3.mp4" type="video/mp4" /></video>
         </div>
         <div className="shade" />
         <div className="streaks" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
@@ -62,7 +63,7 @@ export default async function Home() {
           <span className="cap rv">Tennis · Padel · Pickleball · Web design · <b>Online worldwide</b></span>
           <h1 className="rv">Get<br />Activated</h1>
           <div className="row rv">
-            <p className="intro">Hey guys, I&apos;m AJ. Former ITF-ranked player, Junior Davis Cup for South Africa, and over ten years coaching tennis, padel, pickleball and beach tennis in five countries. Now it&apos;s all online. Players, clubs and small businesses: send me your game or your idea. Let&apos;s do it now.<span className="tag">Your vibe activates your tribe.</span></p>
+            <p className="intro">Hey guys, I&apos;m AJ. Former ITF-ranked player, Junior Davis Cup for South Africa, and over ten years coaching tennis, padel, pickleball and beach tennis in five countries. Now it&apos;s all online.<span className="tag">Your vibe activates your tribe.</span></p>
             <a className="btn" href="#padel">See what we do</a>
           </div>
         </div>
@@ -85,9 +86,9 @@ export default async function Home() {
           </div>
           <div className="b3d-r">
           <div className="vibe rv" aria-hidden="true">
-            <figure className="vb vb1" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-pickle-poster.jpg"><source src="/redesign/vibe-pickle.mp4" type="video/mp4" /></video><figcaption className="cap">Pickleball</figcaption></figure>
-            <figure className="vb vb2" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-tennis2-poster.jpg"><source src="/redesign/vibe-tennis2.mp4" type="video/mp4" /></video><figcaption className="cap">Tennis</figcaption></figure>
-            <figure className="vb vb3" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-beach-poster.jpg"><source src="/redesign/vibe-beach.mp4" type="video/mp4" /></video><figcaption className="cap">Beach tennis</figcaption></figure>
+            <figure className="vb vb1" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-pickle-poster.webp"><source src="/redesign/vibe-pickle.mp4" type="video/mp4" /></video><figcaption className="cap">Pickleball</figcaption></figure>
+            <figure className="vb vb2" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-tennis2-poster.webp"><source src="/redesign/vibe-tennis2.mp4" type="video/mp4" /></video><figcaption className="cap">Tennis</figcaption></figure>
+            <figure className="vb vb3" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-beach-poster.webp"><source src="/redesign/vibe-beach.mp4" type="video/mp4" /></video><figcaption className="cap">Beach tennis</figcaption></figure>
           </div>
           <div className="tilt rv">
             {FACTS.map(([k, v]) => (
@@ -108,12 +109,12 @@ export default async function Home() {
             <a className="b3d-a" href="https://www.instagram.com/activatedbyaj_/">More on Instagram @activatedbyaj_</a>
           </div>
           <div className="fan rv" aria-hidden="true">
-            <img className="f1" src="/redesign/fan-1.jpg" alt="" loading="lazy" data-tilt />
-            <img className="f2" src="/redesign/fan-2.jpg" alt="" loading="lazy" data-tilt />
-            <img className="f3" src="/redesign/fan-4.jpg" alt="" loading="lazy" data-tilt />
+            <img className="f1" src="/redesign/fan-tennis.webp" alt="" loading="lazy" data-tilt />
+            <img className="f2" src="/redesign/fan-pickle.webp" alt="" loading="lazy" data-tilt />
+            <img className="f3" src="/redesign/fan-beach.webp" alt="" loading="lazy" data-tilt />
           </div>
           <div className="phone3d rv">
-            <video muted loop playsInline preload="none" poster="/redesign/aj-reel-poster.jpg"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
+            <video muted loop playsInline preload="none" poster="/redesign/aj-reel-poster.webp"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
           </div>
         </div>
       </section>
@@ -125,7 +126,7 @@ export default async function Home() {
             <span className="cap">Players · Clubs · Venues · <b>Worldwide</b></span>
           </div>
           <div className="grid">
-            <Frame><figure className="ph2"><img src="/redesign/padel.jpg" alt="Padel rally on an outdoor court" loading="lazy" /></figure></Frame>
+            <Frame><figure className="ph2"><img src="/redesign/padel.webp" alt="Padel rally on an outdoor court" loading="lazy" /></figure></Frame>
             <div className="copy rv">
               <p className="lead">Okay, so basically: padel is the sport everyone wants to try. We help it land properly.</p>
               <p>Wherever you are in the world, we work with you online. Players who want to get better fast. Clubs with a few tired tennis courts. Owners with land and a big idea. We don&apos;t build. We originate, connect, and brand.</p>
@@ -144,7 +145,7 @@ export default async function Home() {
         <div className="bgmedia" aria-hidden="true">
           {/* Pickleball video slot: swap for AJ's clip, e.g.
               <video autoPlay muted loop playsInline poster="/redesign/pickleball.jpg"><source src="/redesign/pickleball.mp4" type="video/mp4" /></video> */}
-          <img src="/redesign/pickleball-bg.jpg" alt="" />
+          <img src="/redesign/pickleball-bg.webp" alt="" loading="lazy" decoding="async" />
         </div>
         <div className="wrap">
           <div className="head rv">
@@ -166,8 +167,8 @@ export default async function Home() {
       <section className="band sec tennis" id="tennis">
         <div className="wrap">
           <div className="tban rv">
-            <img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" />
-            <div className="tvid"><video muted loop playsInline preload="none" poster="/redesign/tennis-motion-poster.jpg" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
+            <img src="/redesign/coaching.webp" alt="AJ serving on a grass court" loading="lazy" />
+            <div className="tvid"><video muted loop playsInline preload="none" poster="/redesign/tennis-motion-poster.webp" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
             <div className="tban-in">
               <span className="cap">Former ITF player · Video review · <b>Online</b></span>
               <h2>Tennis<br />coaching</h2>
@@ -196,13 +197,13 @@ export default async function Home() {
           </div>
           <div className="grid">
             <div className="mock rv" role="img" aria-label="Laptop and phone playing a scroll-through of the Activated site">
-        <img className="wm" src="/redesign/mark-lg.png" alt="" />
+        <img className="wm" src="/redesign/mark-lg.webp" alt="" loading="lazy" />
         <div className="laptop">
-          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-poster.jpg"><source src="/redesign/site.mp4" type="video/mp4" /></video></div>
+          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-poster.webp"><source src="/redesign/site.mp4" type="video/mp4" /></video></div>
           <div className="base" />
         </div>
         <div className="phone">
-          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-m-poster.jpg"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
+          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-m-poster.webp"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
         </div>
         <span className="chip chip1"><b>01</b> Mobile first</span>
         <span className="chip chip2"><b>02</b> Fast to load</span>
@@ -272,9 +273,9 @@ export default async function Home() {
 
       <section className="band close" id="talk">
         <div className="cbg" aria-hidden="true">
-          <video muted loop playsInline preload="none" poster="/redesign/reel-poster.jpg"><source src="/redesign/reel.mp4" type="video/mp4" /></video>
+          <video muted loop playsInline preload="none" poster="/redesign/reel-poster.webp"><source src="/redesign/reel.mp4" type="video/mp4" /></video>
         </div>
-        <img className="wm wm-close" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
+        <img className="wm wm-close" src="/redesign/mark-lg.webp" alt="" aria-hidden="true" loading="lazy" />
         <div className="wrap">
           <span className="cap rv">Tennis · Padel · Pickleball · Web design</span>
           <h2 className="rv">Let&apos;s do it<span>now.</span></h2>

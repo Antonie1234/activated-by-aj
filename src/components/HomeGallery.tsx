@@ -1,6 +1,6 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 
 // Reads the same gallery-order.json the admin gallery tool writes, so uploads show here too.
 type Order = { photos?: Record<string, string[]>; videos?: Record<string, string[]> };
@@ -14,6 +14,14 @@ const HOLD = new Set(['/gallery/tennis-1781391146625-1.mp4']);
 const isVideo = (s: string) => /\.(mp4|mov|webm)$/i.test(s);
 const norm = (s: string) => (s.startsWith('/') ? s : `/gallery/${s.replace(/^gallery\//, '')}`);
 const poster = (s: string) => s.replace(/\.(mp4|mov|webm)$/i, '-poster.jpg');
+// Small WebP copies for the grid (public/gallery/t). New uploads without one fall back to the original.
+const thumb = (s: string) => (/^\/gallery\/[^/]+\.(jpe?g|png)$/i.test(s) ? s.replace(/^\/gallery\/(.+)\.(jpe?g|png)$/i, '/gallery/t/$1.webp') : s);
+const fallback = (orig: string) => (e: SyntheticEvent<HTMLImageElement>) => {
+  const el = e.currentTarget;
+  if (el.dataset.fb) return;
+  el.dataset.fb = '1';
+  el.src = orig;
+};
 
 function toItems(o: Order): Item[] {
   const out: Item[] = [];
@@ -71,8 +79,8 @@ export default function HomeGallery() {
 
   return (
     <section className="band gal" id="gallery">
-      <img className="gwm gwm-1" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
-      <img className="gwm gwm-2" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
+      <img className="gwm gwm-1" src="/redesign/mark-lg.webp" loading="lazy" alt="" aria-hidden="true" />
+      <img className="gwm gwm-2" src="/redesign/mark-lg.webp" loading="lazy" alt="" aria-hidden="true" />
       <span className="gword" aria-hidden="true">ACTIVATED</span>
       <div className="wrap">
         <div className="ghead rv in">
@@ -94,9 +102,9 @@ export default function HomeGallery() {
           {shown.map((i, n) => (
             <figure key={i.src} className={i.video ? 'gi v' : 'gi'}>
               {i.video ? (
-                <video muted loop playsInline preload="none" poster={poster(i.src)} src={i.src} />
+                <video muted loop playsInline preload="none" poster={thumb(poster(i.src))} src={i.src} />
               ) : (
-                <img src={i.src} alt={`${LABEL[i.cat]} photo`} loading="lazy" />
+                <img src={thumb(i.src)} onError={fallback(i.src)} alt={`${LABEL[i.cat]} photo`} loading="lazy" decoding="async" />
               )}
               <span className="gnum" aria-hidden="true">{String(n + 1).padStart(2, '0')}/{String(all.length).padStart(2, '0')}</span>
               <figcaption className="cap">{LABEL[i.cat]}</figcaption>

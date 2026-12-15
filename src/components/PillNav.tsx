@@ -20,7 +20,7 @@ export default function PillNav() {
     <div className="cx cx-chrome">
       <nav className="pill" aria-label="Main">
         <Link className="logo" href="/">
-          <img src="/redesign/mark.png" alt="" width={26} height={26} />
+          <img src="/redesign/mark.webp" alt="" width={26} height={26} />
           Activated
         </Link>
         <div className="links">

@@ -28,7 +28,7 @@ export default function SiteFooter() {
       <footer className="ft">
         <div className="ft-top">
           <div className="ft-brand">
-            <img src="/redesign/logo.png" alt="Activated by AJ logo" width={140} style={{ height: 'auto' }} />
+            <img src="/redesign/logo.webp" alt="Activated by AJ logo" width={140} height={136} loading="lazy" decoding="async" style={{ height: 'auto' }} />
             <p>Your vibe activates your tribe. Coaching, padel venues and websites, all online.</p>
           </div>
           <div>
