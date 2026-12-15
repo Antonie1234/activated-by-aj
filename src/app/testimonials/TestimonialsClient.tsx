@@ -5,6 +5,7 @@ import Link from 'next/link';
 import GoldDivider from '@/components/GoldDivider';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import LogoWatermark from '@/components/LogoWatermark';
+import { firstName, firstInitial } from '@/lib/firstName';
 
 interface Testimonial {
   id?:      string;
@@ -135,7 +136,7 @@ export default function TestimonialsClient({ initialTestimonials }: { initialTes
                     {t.photo ? (
                       <img
                         src={t.photo}
-                        alt={t.name}
+                        alt={firstName(t.name)}
                         className="rounded-full flex-shrink-0 object-cover"
                         style={{ width: 64, height: 64, objectPosition: t.name === 'Georgia' ? 'top center' : 'center' }}
                         loading="lazy"
@@ -150,11 +151,11 @@ export default function TestimonialsClient({ initialTestimonials }: { initialTes
                           flexShrink: 0,
                         }}
                       >
-                        <span style={{ color: 'var(--brand-gold)', fontSize: '1.2rem', fontWeight: 'bold' }}>{t.initials || 'A'}</span>
+                        <span style={{ color: 'var(--brand-gold)', fontSize: '1.2rem', fontWeight: 'bold' }}>{firstInitial(t.name) || 'A'}</span>
                       </div>
                     )}
                     <div>
-                      <p className="font-bold text-white text-sm">{t.name || 'Anonymous'}</p>
+                      <p className="font-bold text-white text-sm">{firstName(t.name) || 'Anonymous'}</p>
                       <div
                         className="inline-block mt-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider"
                         style={{

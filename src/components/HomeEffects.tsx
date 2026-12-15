@@ -66,11 +66,8 @@ export default function HomeEffects() {
       }),
       { rootMargin: '200px' },
     );
-    vids.forEach((v) => {
-      go(v);
-      v.addEventListener('loadeddata', () => go(v), { once: true });
-      seen.observe(v);
-    });
+    // Only videos on or near the screen load and play, so the page opens fast.
+    vids.forEach((v) => seen.observe(v));
     const wake = () => vids.forEach((v) => {
       const r = v.getBoundingClientRect();
       if (r.bottom > -200 && r.top < window.innerHeight + 200) go(v);

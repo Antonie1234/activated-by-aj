@@ -35,14 +35,37 @@ export default function AutoplayVideos() {
       v.setAttribute('x-webkit-airplay', 'deny');
       if (v.paused) play(v);
     };
-    vids.forEach((v) => {
-      go(v);
-      v.addEventListener('loadeddata', () => go(v), { once: true });
+    // Load and play only what is on or near the screen (fast first load);
+    // pause what scrolls away. New videos (gallery "Show all") are picked up too.
+    const near = (v: HTMLVideoElement) => {
+      const r = v.getBoundingClientRect();
+      return r.bottom > -300 && r.top < window.innerHeight + 300;
+    };
+    const io = 'IntersectionObserver' in window
+      ? new IntersectionObserver((es) => es.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) go(v); else if (!v.paused) v.pause();
+        }), { rootMargin: '300px' })
+      : undefined;
+    const seen = new WeakSet<HTMLVideoElement>();
+    const watch = (v: HTMLVideoElement) => {
+      if (seen.has(v) || v.hasAttribute('controls')) return;
+      seen.add(v);
+      v.addEventListener('loadeddata', () => { if (near(v)) go(v); }, { once: true });
+      if (io) io.observe(v); else go(v);
+    };
+    vids.forEach(watch);
+    const mo = new MutationObserver(() => {
+      (Array.from(document.querySelectorAll('video')) as HTMLVideoElement[]).forEach(watch);
     });
-    const wake = () => vids.forEach(go);
+    mo.observe(document.body, { childList: true, subtree: true });
+    const wake = () => (Array.from(document.querySelectorAll('video')) as HTMLVideoElement[])
+      .filter((v) => !v.hasAttribute('controls') && near(v)).forEach(go);
     window.addEventListener('touchstart', wake, { passive: true, once: true });
     window.addEventListener('click', wake, { once: true });
     return () => {
+      io?.disconnect();
+      mo.disconnect();
       window.removeEventListener('touchstart', wake);
       window.removeEventListener('click', wake);
     };

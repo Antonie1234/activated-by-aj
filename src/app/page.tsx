@@ -5,6 +5,7 @@ import HomeEffects from '@/components/HomeEffects';
 import HomeGallery from '@/components/HomeGallery';
 import ReflectMotionLogo from '@/components/ReflectMotionLogo';
 import { readTestimonials } from '@/lib/testimonials';
+import { firstName } from '@/lib/firstName';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -84,9 +85,9 @@ export default async function Home() {
           </div>
           <div className="b3d-r">
           <div className="vibe rv" aria-hidden="true">
-            <figure className="vb vb1" data-tilt><img src="/redesign/vibe-pickle.jpg" alt="" loading="lazy" /><figcaption className="cap">Pickleball</figcaption></figure>
-            <figure className="vb vb2" data-tilt><video autoPlay muted loop playsInline preload="auto" poster="/redesign/vibe-tennis-poster.jpg"><source src="/redesign/vibe-tennis.mp4" type="video/mp4" /></video><figcaption className="cap">Tennis</figcaption></figure>
-            <figure className="vb vb3" data-tilt><img src="/redesign/vibe-beach.jpg" alt="" loading="lazy" /><figcaption className="cap">Beach tennis</figcaption></figure>
+            <figure className="vb vb1" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-pickle-poster.jpg"><source src="/redesign/vibe-pickle.mp4" type="video/mp4" /></video><figcaption className="cap">Pickleball</figcaption></figure>
+            <figure className="vb vb2" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-tennis2-poster.jpg"><source src="/redesign/vibe-tennis2.mp4" type="video/mp4" /></video><figcaption className="cap">Tennis</figcaption></figure>
+            <figure className="vb vb3" data-tilt><video muted loop playsInline preload="none" poster="/redesign/vibe-beach-poster.jpg"><source src="/redesign/vibe-beach.mp4" type="video/mp4" /></video><figcaption className="cap">Beach tennis</figcaption></figure>
           </div>
           <div className="tilt rv">
             {FACTS.map(([k, v]) => (
@@ -109,10 +110,10 @@ export default async function Home() {
           <div className="fan rv" aria-hidden="true">
             <img className="f1" src="/redesign/fan-1.jpg" alt="" loading="lazy" data-tilt />
             <img className="f2" src="/redesign/fan-2.jpg" alt="" loading="lazy" data-tilt />
-            <img className="f3" src="/redesign/fan-3.jpg" alt="" loading="lazy" data-tilt />
+            <img className="f3" src="/redesign/fan-4.jpg" alt="" loading="lazy" data-tilt />
           </div>
           <div className="phone3d rv">
-            <video autoPlay muted loop playsInline preload="auto" poster="/redesign/aj-reel-poster.jpg"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
+            <video muted loop playsInline preload="none" poster="/redesign/aj-reel-poster.jpg"><source src="/redesign/aj-reel.mp4" type="video/mp4" /></video>
           </div>
         </div>
       </section>
@@ -166,7 +167,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="tban rv">
             <img src="/redesign/coaching.jpg" alt="AJ serving on a grass court" loading="lazy" />
-            <div className="tvid"><video autoPlay muted loop playsInline preload="auto" poster="/redesign/tennis-motion-poster.jpg" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
+            <div className="tvid"><video muted loop playsInline preload="none" poster="/redesign/tennis-motion-poster.jpg" aria-label="AJ serving with Reflect Motion movement tracking overlaid"><source src="/redesign/tennis-motion.mp4" type="video/mp4" /></video><span className="cap">Tennis Motion · Serve</span></div>
             <div className="tban-in">
               <span className="cap">Former ITF player · Video review · <b>Online</b></span>
               <h2>Tennis<br />coaching</h2>
@@ -197,11 +198,11 @@ export default async function Home() {
             <div className="mock rv" role="img" aria-label="Laptop and phone playing a scroll-through of the Activated site">
         <img className="wm" src="/redesign/mark-lg.png" alt="" />
         <div className="laptop">
-          <div className="scr vid"><video autoPlay muted loop playsInline poster="/redesign/site-poster.jpg"><source src="/redesign/site.mp4" type="video/mp4" /></video></div>
+          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-poster.jpg"><source src="/redesign/site.mp4" type="video/mp4" /></video></div>
           <div className="base" />
         </div>
         <div className="phone">
-          <div className="scr vid"><video autoPlay muted loop playsInline poster="/redesign/site-m-poster.jpg"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
+          <div className="scr vid"><video muted loop playsInline preload="none" poster="/redesign/site-m-poster.jpg"><source src="/redesign/site-m.mp4" type="video/mp4" /></video></div>
         </div>
         <span className="chip chip1"><b>01</b> Mobile first</span>
         <span className="chip chip2"><b>02</b> Fast to load</span>
@@ -243,7 +244,7 @@ export default async function Home() {
                   <i className="c2" />
                   <span className="stars" aria-label={`${t.rating} out of 5`}>{'★'.repeat(t.rating)}</span>
                   <blockquote>{t.quote}</blockquote>
-                  <figcaption><strong>{t.name}</strong><span className="cap">{t.service}</span></figcaption>
+                  <figcaption><strong>{firstName(t.name)}</strong><span className="cap">{t.service}</span></figcaption>
                 </figure>
               ))}
             </div>
@@ -271,7 +272,7 @@ export default async function Home() {
 
       <section className="band close" id="talk">
         <div className="cbg" aria-hidden="true">
-          <video autoPlay muted loop playsInline poster="/redesign/reel-poster.jpg"><source src="/redesign/reel.mp4" type="video/mp4" /></video>
+          <video muted loop playsInline preload="none" poster="/redesign/reel-poster.jpg"><source src="/redesign/reel.mp4" type="video/mp4" /></video>
         </div>
         <img className="wm wm-close" src="/redesign/mark-lg.png" alt="" aria-hidden="true" />
         <div className="wrap">
